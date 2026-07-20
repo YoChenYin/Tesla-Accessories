@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23171a20'/%3E%3Cpath d='M13 2 L3 14 H10 L8 22 L21 8 H13 Z' fill='%23e82127'/%3E%3C/svg%3E" />
+<title>Tesla 配件選配百科｜挑選指南</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<style>
+  :root {
+    --bg: #f4f4f4;
+    --bg-elevated: #ffffff;
+    --text: #171a20;
+    --text-secondary: #5c5e62;
+    --border: #d2d2d7;
+    --accent: #e82127;
+    --accent-contrast: #ffffff;
+    --badge-neutral-bg: #eceded;
+    --font-display: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    --font-body: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  }
+  :root[data-theme="dark"] {
+    --bg: #171a20; --bg-elevated: #1e2129; --text: #f4f4f4; --text-secondary: #9a9ca3;
+    --border: #2c2f37; --accent: #ff4b4f; --accent-contrast: #171a20; --badge-neutral-bg: #262930;
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f4f4; --bg-elevated: #ffffff; --text: #171a20; --text-secondary: #5c5e62;
+    --border: #d2d2d7; --accent: #e82127; --accent-contrast: #ffffff; --badge-neutral-bg: #eceded;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+  .nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .nav-inner { max-width: 880px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .wordmark { font-family: var(--font-display); font-weight: 800; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+  .back-link { font-size: 13px; font-weight: 600; color: var(--text-secondary); text-decoration: none; }
+  .back-link:hover { color: var(--accent); }
+
+  .hero { padding: 56px 0 32px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 14px; }
+  h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 4.5vw, 44px); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 16px; text-wrap: balance; max-width: 18ch; }
+  .hero p.lede { font-size: 16px; color: var(--text-secondary); max-width: 62ch; margin: 0; }
+
+  .toc { padding: 0 0 40px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .toc-grid a { display: block; padding: 10px 14px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 3px; text-decoration: none; font-size: 13.5px; font-weight: 600; color: var(--text); }
+  .toc-grid a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc-grid .n { font-family: var(--font-mono); color: var(--accent); margin-right: 6px; }
+
+  .entry { padding: 40px 0; border-top: 1px solid var(--border); scroll-margin-top: 76px; }
+  .entry-num { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); }
+  .entry-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(21px, 3vw, 27px); letter-spacing: -0.01em; margin: 2px 0 16px; }
+
+  .crit-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; }
+  .crit-list li { padding-left: 20px; position: relative; font-size: 14.5px; }
+  .crit-list li::before { content: "◆"; position: absolute; left: 0; top: 1px; color: var(--accent); font-size: 10px; }
+  .crit-list b { display: inline; color: var(--text); }
+
+  .redflag { background: var(--badge-neutral-bg); border-left: 3px solid var(--accent); padding: 12px 16px; margin: 0 0 18px; font-size: 13.5px; }
+  .redflag b { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 5px; color: var(--accent); }
+
+  .quickcheck { border: 1px dashed var(--border); padding: 14px 16px; font-size: 13.5px; color: var(--text-secondary); }
+  .quickcheck b { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 6px; color: var(--text); }
+
+  footer { border-top: 1px solid var(--border); padding: 36px 0 60px; }
+  footer p { font-size: 12.5px; color: var(--text-secondary); max-width: 70ch; }
+</style>
+</head>
+<body>
+
+
+<div class="nav">
+  <div class="nav-inner">
+    <a class="wordmark" href="#top">選配百科</a>
+    <a class="back-link" href="index.html">← 回配件指南</a>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <p class="eyebrow">Buying Guide · How To Choose</p>
+    <h1>選配指南：每種配件怎麼挑才不會踩雷</h1>
+    <p class="lede">整理自各大配件經銷商官網說明、專業包膜/隔熱紙店家的知識文章，以及電動車充電相關媒體報導，聚焦在「規格怎麼看」與「常見的灌水/踩雷手法」，幫你在比較品牌之前先建立判斷基礎。</p>
+  </section>
+
+  <section class="toc">
+    <ul class="toc-grid">
+      <li><a href="#tint"><span class="n">01</span>隔熱紙</a></li>
+      <li><a href="#ppf"><span class="n">02</span>包膜／PPF</a></li>
+      <li><a href="#mats"><span class="n">03</span>腳踏墊</a></li>
+      <li><a href="#screen"><span class="n">04</span>螢幕保護貼</a></li>
+      <li><a href="#wheels"><span class="n">05</span>輪圈蓋</a></li>
+      <li><a href="#badges"><span class="n">06</span>車標／卡鉗蓋</a></li>
+      <li><a href="#sunshade"><span class="n">07</span>遮陽簾</a></li>
+      <li><a href="#wireless-charge"><span class="n">08</span>無線充電板</a></li>
+      <li><a href="#storage"><span class="n">09</span>中控收納</a></li>
+      <li><a href="#home-charger"><span class="n">10</span>家用充電</a></li>
+      <li><a href="#sentry"><span class="n">11</span>行車紀錄/哨兵</a></li>
+      <li><a href="#phone-mount"><span class="n">12</span>手機架</a></li>
+      <li><a href="#trunk-organizer"><span class="n">13</span>後廂收納</a></li>
+      <li><a href="#mudflaps"><span class="n">14</span>擋泥板</a></li>
+      <li><a href="#bugnet"><span class="n">15</span>防蟲網</a></li>
+      <li><a href="#ac-cover"><span class="n">16</span>冷氣保護罩</a></li>
+      <li><a href="#side-step"><span class="n">17</span>腳踏板</a></li>
+      <li><a href="#cupholder"><span class="n">18</span>飲料杯套</a></li>
+    </ul>
+  </section>
+
+  <!-- 1 -->
+  <section class="entry" id="tint">
+    <div class="entry-num">01 / 18</div>
+    <h2 class="entry-title">隔熱紙怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>先看 IR（紅外線阻隔率）而非顏色深淺</b>——真正決定隔熱效果的是紅外線阻隔能力，不是可見光透光率；很多人誤以為「越暗越隔熱」，其實同樣深色下 IR 阻隔率可以差很多。</li>
+      <li><b>VLT（可見光透光率）要同時考慮法規與夜間視線</b>——2026 年新規要求前擋 ≥70%、前側窗 ≥40%；台灣車主前擋常見選在 40% 上下，兼顧隔熱與夜間視野清晰度。</li>
+      <li><b>UV 阻隔率 99% 以上是不可妥協的基本門檻</b>，這點各品牌價差不大，不用為了它多花大錢。</li>
+      <li><b>非金屬材質才不影響車機/GPS/5G 訊號</b>——Tesla 高度依賴車機連網，選購時務必確認是「奈米陶瓷」或「多層光學膜」等非金屬技術，而非傳統含金屬濺鍍膜。</li>
+    </ul>
+    <div class="redflag"><b>常見踩雷</b>只比「保固年限」而不問膜料等級，同一品牌不同系列（如頂規陶瓷 vs 入門款）隔熱數據可以差一截，保固長不代表隔熱效果好。</div>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 有沒有寫明確的 VLT/IR/UV 數字（不是只寫「頂級」「奢華」）2. 是否為 Tesla 車型專用裁切版型 3. 施工店家是否為授權/長期經營、有實體門市</div>
+  </section>
+
+  <!-- 2 -->
+  <section class="entry" id="ppf">
+    <div class="entry-num">02 / 18</div>
+    <h2 class="entry-title">包膜／PPF 怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>膜料總厚度不是重點，內部結構比例才是</b>——犀牛皮由塗層、TPU 基材、膠水三層組成；優質膜 TPU 基材厚（約 6.0 mil）、膠水薄（約 1.1 mil），劣質「灌水膜」則是 TPU 只有 4.0 mil、膠水加厚到 3.5 mil 撐總厚度，保護力反而縮水近三成。</li>
+      <li><b>一般家用建議 7～7.5 mil 區間</b>，足夠的保護力與增亮效果，又不容易日後翹邊；不是越厚越好，過厚也可能影響貼合度。</li>
+      <li><b>疏水塗層優先</b>——台灣多雨又高溫，疏水塗層能減少水斑，長期維護更輕鬆；有些品牌（如 STEK）內建疏水塗層免另外加購。</li>
+      <li><b>比施工店家勝過比品牌</b>——同一品牌報價從 7 萬到 12 萬都有，差距來自電腦裁切 precut 版型 vs 手工包覆、前置去污整平、無塵施工環境與師傅經驗。</li>
+    </ul>
+    <div class="redflag"><b>常見踩雷</b>店家只報「總厚度」數字卻不願說明 TPU/膠水比例，或報價明顯低於市場行情一大截，通常是犧牲了施工前置作業（拆件、去污、整平），日後容易起泡或邊角翹起。</div>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 是否用電腦裁切版型（非手工大面積裁切）2. 是否說明 TPU 與膠水比例、非只講總厚度 3. 保固範圍是否包含施工瑕疵，還是只保膜料本身</div>
+  </section>
+
+  <!-- 3 -->
+  <section class="entry" id="mats">
+    <div class="entry-num">03 / 18</div>
+    <h2 class="entry-title">腳踏墊怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>材質認明 TPE，避免傳統 PVC</b>——TPE 無味、耐候性佳、好清洗；便宜 PVC 材質久了容易變硬脆化、產生異味。</li>
+      <li><b>邊框高度與防潑濺設計</b>——立體高邊款可攔截湯汁、雨水，比平面款實用，尤其有小孩寵物的家庭。</li>
+      <li><b>務必核對「車型＋年式＋驅動版本」三個條件</b>——同款車不同世代（一般版/煥新版）中央通道形狀不同，單馬達與雙馬達版本卡榫位置也可能不同，選錯會導致腳踏墊在行車中滑動。</li>
+    </ul>
+    <div class="redflag"><b>常見踩雷</b>賣場商品頁只標「Model 3/Y 適用」卻不區分年式版本，是這個品類最容易買錯的地方；務必找有明確標示「煥新版/Highland/Juniper」專用的商品。</div>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 材質是否明確標示 TPE 2. 是否分年式/驅動版本銷售 3. 是否有固定卡榫而非純平放</div>
+  </section>
+
+  <!-- 4 -->
+  <section class="entry" id="screen">
+    <div class="entry-num">04 / 18</div>
+    <h2 class="entry-title">螢幕保護貼怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>先確認自己車輛的螢幕尺寸</b>——Model 3 煥新版目前為 15.4 吋，Model Y 煥新版已升級 16 吋，兩者保護貼不通用，這是這個品類最容易買錯的地方。</li>
+      <li><b>9H 玻璃貼 vs PET 軟膜</b>——玻璃貼硬度高防刮耐用是主流；PET 軟膜更薄、觸感更接近原生螢幕但抗刮力較弱，兩者是耐用度與手感的取捨。</li>
+      <li><b>霧面/防眩選項可降低反光</b>——強光下若擔心反光問題，可優先選霧面款而非亮面款。</li>
+    </ul>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 商品頁是否明確寫「Model Y 煥新版 16吋專用」或「Model 3 15.4吋通用」2. 是否附贈除塵貼膜神器（降低自己安裝失敗率）</div>
+  </section>
+
+  <!-- 5 -->
+  <section class="entry" id="wheels">
+    <div class="entry-num">05 / 18</div>
+    <h2 class="entry-title">輪圈蓋與輪圈怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>PCD、中心孔、offset 三個數字缺一不可</b>——Model 3/Y 皆為 PCD 5×114.3、中心孔 64.1mm，理論上鍛造輪圈規格可共用，但 offset（ET值）與輪拱空間仍需依車型確認，不能只看 PCD 相同就直接下單。</li>
+      <li><b>副廠輪圈蓋認明「雙重固定」設計</b>——卡扣+背膠雙重固定的款式比純卡扣式更不容易在行駛中鬆脫掉落。</li>
+      <li><b>拆除 Aero 蓋前想清楚電耗取捨</b>——實測拆蓋後電耗約上升 3–4%，純外觀考量沒有對錯，但拆完記得到車輛選單更新輪圈設定。</li>
+    </ul>
+    <div class="redflag"><b>常見踩雷</b>蝦皮等平台的低價 ABS 輪圈蓋很多沒有明確固定方式說明，社群中鬆脫掉落的抱怨集中在這類商品，購買前務必看買家實測影片而非只看商品照。</div>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 賣場是否標明對應吋數（18吋/19吋）2. 固定方式是否雙重（卡扣+背膠）3. 若換鍛造輪圈是否請店家確認 offset 與輪拱間隙</div>
+  </section>
+
+  <!-- 6 -->
+  <section class="entry" id="badges">
+    <div class="entry-num">06 / 18</div>
+    <h2 class="entry-title">車標／卡鉗蓋怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>純外觀件，先確認安裝方式是否傷漆面</b>——螺絲鎖固式比背膠黏貼式更容易日後拆卸復原。</li>
+      <li><b>改色前可先用 Tesla App「Paint Shop」數位模擬</b>，確認喜歡的視覺效果後再決定是否實際包膜或貼車標。</li>
+    </ul>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 是否會遮擋原本的感測器或散熱孔 2. 卡鉗蓋是否會影響煞車散熱（避免完全封閉式設計）</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="entry" id="sunshade">
+    <div class="entry-num">07 / 18</div>
+    <h2 class="entry-title">遮陽簾怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>台灣氣候下，靜電吸盤式不建議考慮</b>——高溫下吸力明顯衰退，社群評價「幾乎不值得考慮」。</li>
+      <li><b>天窗遮陽簾優先選卡扣／記憶金屬伸縮式</b>——免鑽孔、貼合車頂弧度、可反覆拆裝，是目前主流且評價較穩定的方案。</li>
+      <li><b>側窗磁吸款安裝要「用放的、不要用滑的」</b>，避免磁鐵刮傷車框烤漆，也要避開直接貼覆 B 柱安全氣囊感應器的位置。</li>
+    </ul>
+    <div class="redflag"><b>常見踩雷</b>硬式卡榫設計的遮陽簾長期使用後卡榫可能變形，拆裝時也曾有卡扣膠條連同背膠一起脫落、車頂殘留膠痕的案例，選購前可留意評價中是否有类似反饋。</div>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 是否分車型與年式（Highland/Juniper 車頂線條不同）2. 磁吸款是否有絨布包覆磁鐵</div>
+  </section>
+
+  <!-- 8 -->
+  <section class="entry" id="wireless-charge">
+    <div class="entry-num">08 / 18</div>
+    <h2 class="entry-title">無線充電板怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>認明 Qi／Qi2 認證字樣</b>——未經認證的雜牌板實測不到 10 分鐘就會發燙，長時間使用可能影響手機電池壽命。</li>
+      <li><b>有無主動散熱是關鍵差異</b>——半導體製冷或風扇散熱的款式能明顯降低發熱、避免手機因溫度過高而降速充電。</li>
+      <li><b>MagSafe 磁吸對位</b>可解決手機在行車中滑動的問題，若使用 iPhone 12 以上機型建議優先考慮。</li>
+    </ul>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 商品是否明確標示 Qi/Qi2 認證 2. 是否有散熱設計說明（不是只寫「快充」）3. 是否依車型分開販售固定座</div>
+  </section>
+
+  <!-- 9 -->
+  <section class="entry" id="storage">
+    <div class="entry-num">09 / 18</div>
+    <h2 class="entry-title">中控收納怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>這是全部配件中相容性風險最高的一類</b>——務必核對「車型＋是否為煥新版（Highland/Juniper）」，業界估計約僅 35% 舊款配件能沿用至新世代車型。</li>
+      <li><b>食品級矽膠材質可拆卸水洗</b>，比廉價塑膠更耐用、也不易因顛簸產生異音。</li>
+      <li><b>磁吸式基座比卡扣式更穩固耐用</b>，是目前口碑較好的固定方式。</li>
+    </ul>
+    <div class="redflag"><b>常見踩雷</b>賣場商品頁常常只寫「Model 3/Y 通用」卻不區分年式，買回來才發現卡榫對不上或鬆動異音，退換貨很麻煩。</div>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 商品頁是否清楚標示適用年式 2. 材質是否為食品級矽膠 3. 賣場是否提供退換貨保障</div>
+  </section>
+
+  <!-- 10 -->
+  <section class="entry" id="home-charger">
+    <div class="entry-num">10 / 18</div>
+    <h2 class="entry-title">家用充電怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>32A（7kW）對多數家庭已足夠</b>——若是夜間長時間充電，32 安培規格通常能應付日常需求，不一定需要更高規格。</li>
+      <li><b>先確認家中總開關容量</b>——一般住家電表總開關多為 75A，電動車 32A 充電時，等於同時間家中其他大功率電器的可用容量會被大幅佔用，建議請電工確認迴路餘裕，必要時申請增設電力容量。</li>
+      <li><b>充電效率並非電流越低越好</b>——220V/32A 實測充電效率約 89%，效率與電流大小的關係不是單純線性，不需要為了「省電」刻意選最低電流規格。</li>
+      <li><b>報價主要看配線距離</b>——電表到車位的距離是報價差異最大的因素，同樣是 32A 壁掛充電座，5 公尺內外的報價可以差好幾萬。</li>
+    </ul>
+    <div class="redflag"><b>常見踩雷</b>只比較充電座設備本身的價格，忽略了鑽牆、配線、是否需要申請增設電力容量等工程費用，這些才是報價落差的主要來源。</div>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 是否請安裝商實地勘查配線距離 2. 家中總開關容量是否足夠負擔 3. 大樓/社區是否已取得管委會同意</div>
+  </section>
+
+  <!-- 11 -->
+  <section class="entry" id="sentry">
+    <div class="entry-num">11 / 18</div>
+    <h2 class="entry-title">行車紀錄／哨兵儲存裝置怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>看 TBW（總可寫入量）而非傳輸速度</b>——哨兵模式是持續覆蓋寫入，關鍵在耐寫壽命，不是讀寫速度多快。</li>
+      <li><b>官方最低門檻：≥64GB、持續寫入速度 ≥4MB/s</b>，但便宜雜牌隨身碟常有「標示速度灌水」的問題，實際跑不到門檻會導致多鏡頭錄影掉幀。</li>
+      <li><b>容量建議 128GB 以上</b>——太小的容量很快就會被覆蓋洗掉舊片段，若重視事故舉證完整性可考慮 1TB SSD。</li>
+    </ul>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 是否明確標示格式化為 exFAT/FAT32 相容 2. 品牌是否有公開的 TBW 或耐寫規格 3. 是否需要外接盒（部分 SSD 方案）</div>
+  </section>
+
+  <!-- 12 -->
+  <section class="entry" id="phone-mount">
+    <div class="entry-num">12 / 18</div>
+    <h2 class="entry-title">手機架怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>優先考慮磁吸式而非出風口夾式</b>——社群普遍共識是磁吸式明顯更穩固，出風口夾式長期使用容易垂頭、葉片斷裂。</li>
+      <li><b>吸盤式不建議長期戶外曝曬使用</b>——粘性會因高溫下降，有脫落甚至融化案例。</li>
+      <li><b>MagSafe 磁吸需搭配相容手機殼</b>才能發揮最大吸附力，選購前確認手機殼是否內建磁吸環。</li>
+    </ul>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 是否為磁吸式而非夾式 2. 是否需要另外購買磁吸手機殼 3. 是否依車型設計固定座（中控/出風口形狀不同）</div>
+  </section>
+
+  <!-- 13 -->
+  <section class="entry" id="trunk-organizer">
+    <div class="entry-num">13 / 18</div>
+    <h2 class="entry-title">後行李廂收納怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>材質選防潑水材質（矽膠/橡膠）</b>，方便直接沖洗，適合常載寵物或戶外用品的車主。</li>
+      <li><b>分隔設計能防止購物袋/物品行車中傾倒</b>，是這個品類最實用的功能。</li>
+      <li><b>務必依車型與年式選版型</b>——Model 3、Model Y 行李廂空間形狀完全不同，Model Y 舊款與煥新版 Juniper 內部形狀也有差異，版型不共用。</li>
+    </ul>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 材質是否防水好清洗 2. 是否分車型/年式版本 3. 是否有分隔設計</div>
+  </section>
+
+  <!-- 14 -->
+  <section class="entry" id="mudflaps">
+    <div class="entry-num">14 / 18</div>
+    <h2 class="entry-title">擋泥板怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>免打孔 vs 原廠鑽孔款</b>——免打孔款安裝快、不傷車體，是台灣車主較常選的方案；原廠款服貼度最佳但部分需要鑽孔或使用原有卡榫孔位。</li>
+      <li><b>材質影響耐用度</b>——PP+TPE 材質耐用防刮且有彈韌性，是原廠煥新版採用的材質；軟膠副廠款便宜但長期日曬後容易變形翹起。</li>
+      <li><b>務必核對年式版本</b>——Highland／Juniper 煥新版輪拱造型與舊款不同，擋泥板無法共用。</li>
+    </ul>
+    <div class="redflag"><b>常見踩雷</b>蝦皮/淘寶許多「通用款」擋泥板其實是大陸車型模具，安裝後可能與台灣版車身有縫隙或角度不合，購買前務必確認賣場是否明確標示對應年式。</div>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 是否標示對應年式（Highland/Juniper）2. 是否需要鑽孔 3. 材質是否耐候（避免純軟塑膠久曬變形）</div>
+  </section>
+
+  <!-- 15 -->
+  <section class="entry" id="bugnet">
+    <div class="entry-num">15 / 18</div>
+    <h2 class="entry-title">防蟲網怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>先想清楚自己的用車環境</b>——常停樹下、常跑山區的車主較容易覺得值得裝；市區通勤、洗車頻繁的車主可能覺得多此一舉。</li>
+      <li><b>粗網優先於細網</b>——粗網主要擋大顆雜物、較不影響進風；細網防護更完整但更容易略微影響散熱，也需要更頻繁清潔。</li>
+      <li><b>裝了就要願意定期清理</b>——防蟲網真正的風險不在安裝本身，而在於車主是否願意回廠定期清理累積的蟲屍與棉絮，這點原廠端也會特別提醒。</li>
+    </ul>
+    <div class="redflag"><b>常見踩雷</b>淘寶上的水箱中網保護罩選擇多、便宜，但開孔位置與台灣車型的服貼度落差常常較大，需要自行修剪調整，購買前先看清楚是否為對應年式的專用版型。</div>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 是否可拆卸方便清潔 2. 是否分粗網/細網（依需求選擇）3. 是否有明確對應車型年式</div>
+  </section>
+
+  <!-- 16 -->
+  <section class="entry" id="ac-cover">
+    <div class="entry-num">16 / 18</div>
+    <h2 class="entry-title">冷氣保護罩怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>先確認你要的是「濾網」還是「保護罩」</b>——目前市面上與台灣車主討論最多的其實是原廠冷氣濾網（建議每兩年更換），而非一個獨立的防護罩商品。</li>
+      <li><b>台灣氣候悶熱潮濕，冷氣系統保養比額外加裝保護罩更關鍵</b>——散熱片清潔、蒸發器清潔與除臭是實際影響冷氣效果與異味的保養項目。</li>
+      <li><b>若指的是防止外物進入冷凝器</b>，可參考「防蟲網」一項，兩者概念高度重疊。</li>
+    </ul>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 冷氣濾網多久沒換了（官方建議兩年）2. 是否有異味/噪音問題需要專業保養而非加裝配件</div>
+  </section>
+
+  <!-- 17 -->
+  <section class="entry" id="side-step">
+    <div class="entry-num">17 / 18</div>
+    <h2 class="entry-title">腳踏板（迎賓踏板）怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>確認電源供應方式</b>——原廠款採磁控開關+自有電池供電，不佔用車輛電力；部分副廠款需另外接車內電源，安裝較麻煩也可能有漏電疑慮。</li>
+      <li><b>這是純外觀件</b>，選購前想清楚是否只是為了進出車艙時的質感細節，不影響任何功能性。</li>
+      <li><b>務必核對車型與年式</b>——兩車車門下緣造型不同，踏板無法共用。</li>
+    </ul>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 電源供應方式（電池 vs 接車內電源）2. 是否防水 3. 是否對應自己的車型與年式</div>
+  </section>
+
+  <!-- 18 -->
+  <section class="entry" id="cupholder">
+    <div class="entry-num">18 / 18</div>
+    <h2 class="entry-title">飲料杯套怎麼選</h2>
+    <ul class="crit-list">
+      <li><b>材質選 TPE 環保矽膠</b>，好清洗、無異味，是這個品類的主流材質。</li>
+      <li><b>看重點是防搖晃限位功能，不是造型</b>——瓶身較細的飲料容易在行車中晃動噴濺，限位設計比外觀更實用。</li>
+      <li><b>確認深度是否吻合自己的車型年式</b>——部分跨境款式明確標示不適用某些年式（如 2024 Model 3 Highland），這個小配件也有相容性問題。</li>
+    </ul>
+    <div class="quickcheck"><b>下單前快速檢查</b>1. 材質是否為 TPE/矽膠 2. 是否有防搖晃限位設計 3. 是否明確適用自己的車型年式</div>
+  </section>
+
+  <footer>
+    <p>本頁彙整自各配件經銷商官網選購說明、專業包膜/隔熱紙店家的知識文章與電動車充電媒體報導，聚焦通用選購原則，非特定品牌代言。品牌與價格比較請見配件指南主頁。</p>
+  </footer>
+</main>
+
+</body>
+</html>

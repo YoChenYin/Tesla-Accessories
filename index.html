@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23171a20'/%3E%3Cpath d='M13 2 L3 14 H10 L8 22 L21 8 H13 Z' fill='%23e82127'/%3E%3C/svg%3E" />
+<title>Tesla 配件指南｜Model 3 ／ Model Y 煥新版</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<style>
+  :root {
+    --bg: #f4f4f4;
+    --bg-elevated: #ffffff;
+    --text: #171a20;
+    --text-secondary: #5c5e62;
+    --border: #d2d2d7;
+    --accent: #e82127;
+    --accent-contrast: #ffffff;
+    --badge-neutral-bg: #eceded;
+    --badge-neutral-text: #5c5e62;
+    --font-display: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    --font-body: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171a20;
+    --bg-elevated: #1e2129;
+    --text: #f4f4f4;
+    --text-secondary: #9a9ca3;
+    --border: #2c2f37;
+    --accent: #ff4b4f;
+    --accent-contrast: #171a20;
+    --badge-neutral-bg: #262930;
+    --badge-neutral-text: #9a9ca3;
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f4f4;
+    --bg-elevated: #ffffff;
+    --text: #171a20;
+    --text-secondary: #5c5e62;
+    --border: #d2d2d7;
+    --accent: #e82127;
+    --accent-contrast: #ffffff;
+    --badge-neutral-bg: #eceded;
+    --badge-neutral-text: #5c5e62;
+    --diagram-line: #171a20;
+    --diagram-fill: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---- Nav ---- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .wordmark {
+    font-family: var(--font-display); font-weight: 800; font-size: 15px;
+    letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { text-decoration: none; color: var(--text-secondary); white-space: nowrap; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ---- Hero ---- */
+  .hero { padding: 72px 0 40px; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 14px;
+  }
+  h1 {
+    font-family: var(--font-display); font-weight: 800; font-size: clamp(32px, 5vw, 52px);
+    letter-spacing: -0.02em; line-height: 1.08; margin: 0 0 18px; text-wrap: balance;
+    max-width: 16ch;
+  }
+  .hero p.lede {
+    font-size: 17px; color: var(--text-secondary); max-width: 62ch; margin: 0 0 8px;
+  }
+  .hero .meta {
+    font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary);
+    margin-top: 20px;
+  }
+
+  .cat-icon { flex: none; width: 34px; height: 34px; color: var(--accent); }
+  .cat-icon svg { width: 100%; height: 100%; display: block; }
+  .cat-title-row { display: flex; align-items: center; gap: 12px; }
+
+  /* ---- Needs finder ---- */
+  .finder { padding: 0 0 56px; }
+  .finder h2 { font-family: var(--font-display); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 12px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-family: var(--font-body); font-size: 13px; font-weight: 600;
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--bg-elevated); color: var(--text); cursor: pointer;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  :root[data-theme="dark"] .chip.active { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+
+  /* ---- Category sections ---- */
+  .category { padding: 44px 0; border-top: 1px solid var(--border); scroll-margin-top: 84px; }
+  .category.hide { display: none; }
+  .cat-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 6px; }
+  .cat-num { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); }
+  .cat-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 3vw, 30px); letter-spacing: -0.01em; margin: 2px 0 0; }
+  .badge {
+    font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; padding: 6px 12px; border-radius: 3px; white-space: nowrap;
+  }
+  .badge.buy { background: var(--accent); color: var(--accent-contrast); }
+  .badge.optional { background: var(--badge-neutral-bg); color: var(--badge-neutral-text); }
+  .badge.need { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
+  .badge.warn { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .cat-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+
+  .loc-line { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-secondary); margin: 6px 0 4px; }
+  .guide-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--accent); text-decoration: none; margin: 2px 0 0; }
+  .guide-link:hover { text-decoration: underline; }
+
+  .owner-board { margin: 28px 0 0; border: 1px solid var(--border); border-radius: 4px; }
+  .owner-board summary {
+    cursor: pointer; padding: 13px 16px; font-family: var(--font-mono); font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: var(--text-secondary);
+    display: flex; align-items: center; justify-content: space-between; list-style: none;
+  }
+  .owner-board summary::-webkit-details-marker { display: none; }
+  .owner-board summary .toggle-icon { color: var(--accent); font-family: var(--font-body); font-size: 15px; }
+  .owner-board[open] summary .toggle-icon { transform: rotate(45deg); display: inline-block; }
+  .owner-board-body { padding: 4px 16px 18px; border-top: 1px solid var(--border); }
+
+  .submitted-list { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; }
+  .submitted-list li { padding: 11px 13px; background: var(--badge-neutral-bg); border-radius: 3px; font-size: 13.5px; }
+  .submitted-list .s-meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); display: flex; gap: 8px; margin-bottom: 5px; align-items: center; }
+  .s-tag { font-weight: 700; padding: 1px 7px; border-radius: 999px; font-size: 10px; }
+  .s-tag.pos { background: #1a7f37; color: #fff; }
+  .s-tag.neg { background: var(--accent); color: var(--accent-contrast); }
+  .submitted-empty { font-size: 13px; color: var(--text-secondary); margin: 14px 0; font-style: italic; }
+
+  .feedback-form { display: grid; gap: 10px; padding-top: 14px; border-top: 1px dashed var(--border); }
+  .seg-row { display: flex; gap: 8px; }
+  .seg-btn {
+    flex: 1; padding: 9px; border-radius: 3px; border: 1px solid var(--border); background: var(--bg);
+    color: var(--text-secondary); font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .seg-btn.active[data-sentiment="positive"] { background: #1a7f37; color: #fff; border-color: #1a7f37; }
+  .seg-btn.active[data-sentiment="negative"] { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+  .fb-name, .fb-text {
+    width: 100%; padding: 10px 12px; border-radius: 3px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 13.5px;
+  }
+  .fb-text { resize: vertical; min-height: 64px; }
+  .fb-submit {
+    justify-self: start; padding: 9px 20px; border-radius: 999px; border: none;
+    background: var(--accent); color: var(--accent-contrast); font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .fb-submit:hover { opacity: 0.85; }
+  .fb-hint { font-size: 11.5px; color: var(--text-secondary); margin: 0; }
+  .verdict { font-size: 15px; color: var(--text-secondary); max-width: 70ch; margin: 8px 0 22px; }
+  .verdict strong { color: var(--text); }
+
+  .model-diff {
+    font-size: 13px; background: transparent; border: 1px dashed var(--border);
+    padding: 12px 14px; margin: 0 0 22px; max-width: 70ch; display: flex; gap: 10px; align-items: flex-start;
+  }
+  .model-diff::before {
+    content: "⇄"; flex: none; font-size: 15px; line-height: 1.4; color: var(--text-secondary);
+    font-family: var(--font-mono);
+  }
+  .model-diff-body b { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 4px; color: var(--text-secondary); }
+  .model-diff-body span { color: var(--text); }
+
+  table.compare { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0 24px; }
+  .table-scroll { overflow-x: auto; }
+  table.compare th, table.compare td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.compare th { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); font-weight: 700; }
+  table.compare td.brand { font-weight: 700; white-space: nowrap; }
+  table.compare td.audience { color: var(--text-secondary); font-size: 12.5px; }
+  .pick { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.03em; color: var(--accent); white-space: nowrap; }
+
+  .consensus { margin: 0 0 22px; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .consensus li { padding-left: 18px; position: relative; font-size: 14px; color: var(--text-secondary); }
+  .consensus li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+
+  .owner-quotes { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 12px; }
+  .owner-quotes li { padding: 13px 16px; border-left: 3px solid var(--accent); background: var(--badge-neutral-bg); border-radius: 0 3px 3px 0; }
+  .owner-quotes li b { display: block; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 5px; font-weight: 700; }
+  .owner-quotes li span { font-size: 13.5px; color: var(--text); line-height: 1.55; }
+
+  .subhead { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); margin: 26px 0 10px; font-weight: 700; }
+  .source-note { font-size: 11.5px; color: var(--text-secondary); font-style: italic; margin: -8px 0 20px; max-width: 70ch; }
+
+  .buy-row { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+  .price-tag { font-family: var(--font-mono); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .price-tag span { font-family: var(--font-body); font-weight: 400; font-size: 12px; color: var(--text-secondary); }
+  .link-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .link-chip {
+    font-size: 12.5px; font-weight: 600; text-decoration: none; padding: 7px 14px;
+    border-radius: 999px; background: var(--text); color: var(--bg);
+  }
+  :root[data-theme="dark"] .link-chip { background: var(--accent); color: var(--accent-contrast); }
+  .link-chip:hover { opacity: 0.85; }
+
+  footer { border-top: 1px solid var(--border); padding: 40px 0 60px; }
+  footer p { font-size: 12.5px; color: var(--text-secondary); max-width: 70ch; }
+  footer .disclaimer { font-family: var(--font-mono); font-size: 11.5px; }
+</style>
+</head>
+<body>
+
+
+<div class="nav">
+  <div class="nav-inner">
+    <a class="wordmark" href="#top">配件指南</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#tint">隔熱紙</a>
+      <a href="#ppf">包膜/PPF</a>
+      <a href="#mats">腳踏墊</a>
+      <a href="#screen">螢幕保護貼</a>
+      <a href="#wheels">輪圈蓋</a>
+      <a href="#badges">車標/卡鉗蓋</a>
+      <a href="#sunshade">遮陽簾</a>
+      <a href="#wireless-charge">無線充電板</a>
+      <a href="#storage">中控收納</a>
+      <a href="#home-charger">家用充電</a>
+      <a href="#sentry">行車紀錄/哨兵</a>
+      <a href="#phone-mount">手機架</a>
+      <a href="#trunk-organizer">後廂收納</a>
+      <a href="#mudflaps">擋泥板</a>
+      <a href="#bugnet">防蟲網</a>
+      <a href="#ac-cover">冷氣保護罩</a>
+      <a href="#side-step">腳踏板</a>
+      <a href="#cupholder">飲料杯套</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <p class="eyebrow">Taiwan Owner's Reference · Model 3 / Model Y Refresh</p>
+    <h1>從網友評價，篩出真正值得買的配件</h1>
+    <p class="lede">整理 Mobile01、Dcard、PTT、YouTube 開箱與蝦皮/momo 商品頁的實際討論，針對 Model 3 煥新版與 Model Y 煥新版分別標註品牌比較、必買建議、大概價位與購買連結。</p>
+    <p class="meta">資料蒐集：2026年7月　·　價格為參考區間，非即時比價，請以賣場現場報價為準</p>
+  </section>
+
+  <section class="finder">
+    <h2>依需求快速篩選</h2>
+    <div class="chip-row" id="chipRow">
+      <button class="chip active" data-tag="全部">全部</button>
+      <button class="chip" data-tag="必買">必買</button>
+      <button class="chip" data-tag="可選">可選</button>
+      <button class="chip" data-tag="防雷">⚠ 防雷</button>
+    </div>
+  </section>
+
+  <!-- 1: 隔熱紙 -->
+  <section class="category" id="tint" data-tags="必買,防雷">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">01 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="28" rx="2"/><path d="M6 30 L20 10 M14 34 L30 10 M24 36 L38 12"/></svg></span>
+          <h2 class="cat-title">隔熱紙</h2>
+        </div>
+      </div>
+      <div class="cat-badges">
+        <span class="badge buy">必買</span>
+        <span class="badge warn">⚠ 防雷：合規/內反光</span>
+      </div>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#tint" target="_blank" rel="noopener">📖 選配指南：隔熱紙怎麼選才不踩雷 →</a>
+    <p class="loc-line">📍 安裝位置：前擋風玻璃、左右側車窗、全景天窗</p>
+    <p class="verdict"><strong>台灣夏季日照強、全景車頂又是玻璃，隔熱紙對車內溫度、UV 防護與隱私都有明顯效益。</strong>2026 年 2 月起交通部新規上路：前擋可見光透過率須達 70% 以上、前側窗須達 40% 以上（新出廠/新領牌車優先適用），選購時務必確認合規。</p>
+
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>方案</th><th>優點</th><th>缺點</th><th>適合客群</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">Tesla 原廠 3M 專案</td><td>車型專用裁切、5 年保固、不影響車機通訊；「尊絕深」系列 NT$19,999 套裝被多位車主稱讚 CP 值高</td><td>「奢華」高透光系列（奢華40/70、MA70）多位車主反映白天強光下前擋會出現明顯白霧狀內反光，入夜後才恢復正常</td><td class="audience">不想比價、想直接交給原廠配合店家處理的首購族</td></tr>
+        <tr><td class="brand">舒熱佳 SolarGard<span class="pick">★ 編輯推薦</span></td><td>法商聖戈班集團旗下，全球前三大隔熱紙廠；VX 系列奈米陶瓷、紅外線阻隔 92–96%，全系列 MAS 無毒認證、5 年保固（線上登錄再送 1 年）</td><td>頂規 LX 系列色調偏綠而非純黑，在意色系一致的車主會改選 VX 系列（純黑但隔熱率略遜於 LX）</td><td class="audience">在意隔熱數據、認證與長保固，願意多花點時間選色系的車主</td></tr>
+        <tr><td class="brand">V-Kool 維固</td><td>車廠合作方案，全車價最低約 NT$16,800 起，iV 系列 99% UV／94% 紅外線阻隔，不擋 5G 訊號</td><td>施工店家選擇較少，多集中北中南少數授權中心</td><td class="audience">預算優先、住在有授權店家城市的車主</td></tr>
+        <tr><td class="brand">XPEL 隔熱紙</td><td>常與 PPF 綁定優惠，隔熱效果佳</td><td>價格區間偏高</td><td class="audience">已經預定做 PPF、想一次談好套裝優惠的車主</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="owner-quotes">
+      <li><b>Mobile01・3M 奢華系列內反光</b><span>有車主分享前擋貼 3M「奢華70」、側窗「奢華40」後，白天大太陽底下會出現一大片淡藍白色霧狀反光、視線受影響，但晚上開車完全正常；另一位改貼 MA70 的車主第一天也遇到類似白霧，猜測與紅外線吸收材質在強光角度下的表現有關，低角度陽光則可接受。</span></li>
+      <li><b>Mobile01・3M 尊絕深套裝</b><span>選擇 3M 特斯拉專用套裝「尊絕深」系列（NT$19,999）的車主認為 CP 值高，前擋透光度 40%、夜間行車無虞，隱私性極佳，明確表示「非常推薦」。</span></li>
+      <li><b>CJay Tech 開箱・舒熱佳 VX vs LX 選色</b><span>車主原本用過 LX 系列並肯定「隔熱效果真的不錯」，但這次改車全車選擇 VX50（前擋）＋VX40（前側窗）＋VX30（後擋），理由是 LX 系列色調偏綠、VX 系列黑色更一致；同時提醒金屬膜施工後需數週才會完全定型不起泡。</span></li>
+      <li><b>Mobile01・店家心得推薦串</b><span>有車主分享林口某店只要施工隔熱紙就會加送天窗遮陽簾；也有人提醒如果貼後有氣泡、色偏等施工問題，回原店重貼通常不用再收費，建議認明長期經營、有實體店面的施工商。</span></li>
+    </ul>
+
+    <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>兩車窗與天窗玻璃尺寸不同，多數品牌依車型分別提供專用套裝，下單需註明車型與年式（是否煥新版）。</span></div></div>
+
+    <h3 class="subhead">各縣市車友推薦施工店家</h3>
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>縣市</th><th>店家</th><th>車友推薦重點</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">台北</td><td>品轅（內湖店）</td><td>3M 電動車隔熱紙施工，全系列含 5 年原廠保固</td></tr>
+        <tr><td class="brand">台北</td><td>聖唯隔熱紙（內湖科技園區旁）</td><td>店長 20 年以上施作經驗，多品牌選擇（含舒熱佳）</td></tr>
+        <tr><td class="brand">新北</td><td>震宣汽車隔熱紙（板橋）</td><td>FSK 冰鑽經銷商，全冷氣施工房間，預約制</td></tr>
+        <tr><td class="brand">桃園</td><td>統一汽車大樓隔熱紙</td><td>專注特斯拉配件與隔熱紙，選擇多、解說耐心</td></tr>
+        <tr><td class="brand">新竹</td><td>國泰／展興／宏竹（3M 授權）</td><td>3M 電動車隔熱紙授權施工商，竹北/新竹市皆有</td></tr>
+        <tr><td class="brand">台中</td><td>超級名膜</td><td>V-KOOL 特斯拉授權中心，專精大曲面玻璃施工</td></tr>
+        <tr><td class="brand">台中</td><td>尚賓隔熱紙（特斯拉交車中心駐點）</td><td>特斯拉交車中心特約店，車系專業施工</td></tr>
+        <tr><td class="brand">台南</td><td>晉合汽車隔熱紙</td><td>舒熱佳／桑瑪克品牌，師傅技術專業，備休息區</td></tr>
+        <tr><td class="brand">高雄</td><td>尚賓隔熱紙（三民區／鳳山）</td><td>兩間分店，專精高難度施工，車友評價穩定</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="source-note">其餘縣市目前暫無明確、可查證的車友推薦店家資訊，建議先向當地 Tesla 車友社團詢問最新心得再預約。</p>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$16,800 – 35,000 <span>全車含天窗</span></div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://www.3mxtesla.com.tw/" target="_blank" rel="noopener">3M Tesla 專案</a>
+        <a class="link-chip" href="https://solargard.com.tw/" target="_blank" rel="noopener">舒熱佳 SolarGard</a>
+        <a class="link-chip" href="https://greenfilm.tw/products/tesla-all" target="_blank" rel="noopener">GreenFilm</a>
+        <a class="link-chip" href="https://spacet-lab.com/services/ev-window-tint/" target="_blank" rel="noopener">SPACE T LAB</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="tint">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 2: PPF -->
+  <section class="category" id="ppf" data-tags="可選,防雷">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">02 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 L40 11 V22 C40 32 33 39 24 43 C15 39 8 32 8 22 V11 Z"/></svg></span>
+          <h2 class="cat-title">包膜／PPF（犀牛皮）</h2>
+        </div>
+      </div>
+      <div class="cat-badges">
+        <span class="badge need">選配・看需求</span>
+        <span class="badge warn">⚠ 防雷：報價落差大</span>
+      </div>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#ppf" target="_blank" rel="noopener">📖 選配指南：包膜/PPF 怎麼選才不踩雷 →</a>
+    <p class="loc-line">📍 安裝位置：前保桿、左右前葉子板、引擎蓋、左右後視鏡（入門「前方五件式」）；預算足夠可做全車</p>
+    <p class="verdict">Tesla 原廠烤漆偏薄、易留石紋刮痕，尤其白車明顯，因此包膜在車友圈評價正面。<strong>屬高單價非必要項目，是否投資取決於預算與用車習慣。</strong></p>
+
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>品牌</th><th>優點</th><th>缺點</th><th>適合客群</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">XPEL</td><td>電腦精準裁切版型、市場知名度高、10 年保固選項</td><td>需另購疏水塗層；價格較高</td><td class="audience">要求版型精準度、預算充足的車主</td></tr>
+        <tr><td class="brand">STEK<span class="pick">★ 編輯推薦</span></td><td>內建奈米陶瓷疏水塗層、光澤度高不易泛橘皮紋</td><td>台灣施工點不如 XPEL/3M 普遍</td><td class="audience">不想另外加購鍍膜、想一次到位的車主</td></tr>
+        <tr><td class="brand">SunTek</td><td>防護力與自體修復功能相當，價格通常便宜 15–25%</td><td>品牌知名度略低</td><td class="audience">預算有限但仍想要自我修復膜的車主</td></tr>
+        <tr><td class="brand">3M</td><td>老牌可靠，全車報價明確</td><td>全車報價偏高</td><td class="audience">重視老牌口碑、不介意多花錢的車主</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="owner-quotes">
+      <li><b>Mobile01・為什麼特斯拉車主都要包膜</b><span>討論串指出特斯拉採環保水性烤漆，質地偏軟偏薄，抵抗外力衝擊的能力較低；加上車頭沒有傳統水箱罩、迎風面積大，國道上前車捲起的碎石會以近乎垂直角度直接衝擊烤漆，這是車主普遍選擇包膜的實際理由，而非單純愛車心態。</span></li>
+      <li><b>Mobile01・靜電防護的意外好處</b><span>多位車友觀察到，貼了犀牛皮的車身部位被靜電電到的機率明顯下降，是包膜廣告較少強調、但車主之間口耳相傳的附帶效果。</span></li>
+      <li><b>Mobile01・黃化與保養提醒</b><span>車主提醒犀牛皮長期使用「均會發生黃化」屬正常現象，建議每三個月做一次膜面保養以維持透亮度，並非貼了就一勞永逸。</span></li>
+      <li><b>Mobile01・報價落差原因</b><span>同一支消光犀牛皮品牌，不同店家報價可以從 7 萬到 12 萬不等，車主分析差距主要來自施工工序（電腦裁切 precut vs 手工包覆）、前置去污/整平作業品質與師傅經驗，並非品牌本身定價不同。</span></li>
+      <li><b>淘寶自貼膜料的現實提醒</b><span>淘寶上有不少便宜的犀牛皮膜捲/DIY套件，材質本身不一定差，但包膜最吃工序與師傅手藝，自己 DIY 或找不熟悉 Tesla 車型的店家施工，容易在保桿弧面、感測器周圍出現氣泡或收邊不齊，最後仍需要找專業店家重貼，反而更貴。</span></li>
+    </ul>
+
+    <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>車體鈑件形狀完全不同，需用各自車型專屬電腦裁切版型，無法共用素材；兩車皆有感測鏡頭區域需避開。</span></div></div>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$30,000 – 70,000 <span>前方五件式（依品牌區間大）</span></div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://spacet-lab.com/services/color-and-protection-film/" target="_blank" rel="noopener">SPACE T LAB</a>
+        <a class="link-chip" href="https://molab.tw/2026tesla-wrap-ppf-and-vinyl-choose/" target="_blank" rel="noopener">膜研所 MoLab</a>
+        <a class="link-chip" href="https://xpel.com.tw/" target="_blank" rel="noopener">XPEL 台灣</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="ppf">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 3: 腳踏墊 -->
+  <section class="category" id="mats" data-tags="必買,防雷">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">03 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="28" rx="3"/><path d="M14 10 V38 M22 10 V38 M30 10 V38"/></svg></span>
+          <h2 class="cat-title">腳踏墊（TPE 全罩式）</h2>
+        </div>
+      </div>
+      <div class="cat-badges">
+        <span class="badge buy">必買</span>
+        <span class="badge warn">⚠ 防雷：車型/年式不合</span>
+      </div>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#mats" target="_blank" rel="noopener">📖 選配指南：腳踏墊怎麼選才不踩雷 →</a>
+    <p class="loc-line">📍 安裝位置：前後排車艙地板</p>
+    <p class="verdict"><strong>原廠地毯在多雨、易有泥沙的環境下極易髒污，TPE 好清洗、防水性佳，是車友公認「入手就該換」的項目。</strong></p>
+
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>品牌</th><th>優點</th><th>缺點</th><th>適合客群</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">3D 卡固<span class="pick">★ 編輯推薦</span></td><td>三層複合材質、立體高邊防潑濺、專利止滑纖維</td><td>需精準對應車型/驅動版本</td><td class="audience">有小孩/寵物、常需要大力沖洗清潔的家庭車主</td></tr>
+        <tr><td class="brand">KC 精選</td><td>環保材質、清水沖洗即可、CP 值高</td><td>品質質感較陽春</td><td class="audience">預算優先、只求基本防護的通勤族</td></tr>
+        <tr><td class="brand">3W</td><td>100% 無味 TPE、柔軟貼合度高</td><td>價格中高</td><td class="audience">在意新車異味、重視腳感的車主</td></tr>
+        <tr><td class="brand">TPARTS／黑洛 HALOBLK</td><td>雙層設計、減震效果好、質感佳</td><td>價格偏高階</td><td class="audience">願意加價換取質感與減震手感的車主</td></tr>
+        <tr><td class="brand">淘寶 3W（集運）</td><td>價格通常比台灣代理更低，選色/花紋選項多</td><td>需透過集運，等待時間長；曾有車主反映與台灣車型有輕微不合問題，退換貨麻煩</td><td class="audience">不趕時間、能接受偶爾要自己修邊的精打細算車主</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="consensus">
+      <li>新手必買清單常見前幾名，原廠地毯太薄，下雨天/載寵物容易弄髒</li>
+      <li>水沖即可清洗、邊緣高防潑濺，尤其推薦南部多雨地區或有小孩寵物的車主</li>
+      <li>務必選「專車專用」款式，卡榫不合可能造成暴衝時腳踏墊移位</li>
+    </ul>
+
+    <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>底盤與中央通道設計不同，腳踏墊無法共用；同車型內還要依年式與驅動版本（單馬達 vs 雙馬達）細分款式，下單前務必核對適用說明。</span></div></div>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$2,400 – 7,900 <span>三件式全罩一組</span></div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=12605128" target="_blank" rel="noopener">momo 3D卡固</a>
+        <a class="link-chip" href="https://shop.spacet-lab.com/products/floor-mat-set-model-y" target="_blank" rel="noopener">SPACE T LAB</a>
+        <a class="link-chip" href="https://evwave.tw/products/tesmanian-model-y-floor-mats-full-set" target="_blank" rel="noopener">EVwave</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="mats">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 4: 螢幕保護貼 -->
+  <section class="category" id="screen" data-tags="可選">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">04 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="7" width="32" height="34" rx="3"/><path d="M28 7 L40 19"/></svg></span>
+          <h2 class="cat-title">中控螢幕保護貼</h2>
+        </div>
+      </div>
+      <span class="badge optional">選配（低單價順手買）</span>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#screen" target="_blank" rel="noopener">📖 選配指南：螢幕保護貼怎麼選才不踩雷 →</a>
+    <p class="loc-line">📍 安裝位置：中控觸控螢幕</p>
+    <p class="verdict">單價低、安裝簡單，很多車友視為「便宜保險」，是新手清單常見項目之一。</p>
+
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>類型/品牌</th><th>優點</th><th>缺點</th><th>適合客群</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">9H 玻璃貼</td><td>硬度高、防刮耐用、觸控滑順，主流選擇</td><td>略增加螢幕厚度，貼合易有氣泡</td><td class="audience">大多數人的預設選擇</td></tr>
+        <tr><td class="brand">PET 軟膜</td><td>更薄、觸感接近原生螢幕、不易碎裂</td><td>抗刮能力較弱，選擇較少</td><td class="audience">在意觸控手感勝過防刮力的人</td></tr>
+        <tr><td class="brand">JOWUA</td><td>霧面/亮面兩款，附貼膜神器與清潔組</td><td>—</td><td class="audience">怕自己貼歪、想要輔助工具的新手</td></tr>
+        <tr><td class="brand">Spigen GlasTR EZ FIT<span class="pick">★ 編輯推薦</span></td><td>無氣泡易安裝設計，有 Model Y 煥新版 16吋專屬版</td><td>—</td><td class="audience">Model Y 煥新版車主（16吋螢幕需專屬版）</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="consensus">
+      <li>普遍認為便宜、安裝簡單、能有效防止螢幕刮傷</li>
+      <li>部分玻璃貼被反映有輕微反光，偏好霧面/防眩版本的人較多</li>
+      <li>氣泡、邊緣不齊是常見安裝失敗點，建議選附貼膜神器的產品組</li>
+    </ul>
+
+    <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異（注意）</b><span>Model Y 煥新版已升級為 16 吋 QHD 螢幕，Model 3 煥新版目前仍為 15.4 吋，兩者尺寸不同、保護貼不通用，下單前務必確認自己車輛的實際螢幕尺寸。</span></div></div>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$700 – 1,500 <span>一片</span></div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://global.jowua-life.com/products/tempered-glass-screen-protector-model3y" target="_blank" rel="noopener">JOWUA Taiwan</a>
+        <a class="link-chip" href="https://fast-3c.com/car-screen-protector/model-y-3/" target="_blank" rel="noopener">iFAST 智慧生活</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="screen">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 5: 輪圈蓋 -->
+  <section class="category" id="wheels" data-tags="可選,防雷">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">05 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="6"/><path d="M24 7 V17 M24 31 V41 M7 24 H17 M31 24 H41"/></svg></span>
+          <h2 class="cat-title">輪圈蓋（Aero Cap）與輪圈</h2>
+        </div>
+      </div>
+      <div class="cat-badges">
+        <span class="badge need">看個人需求</span>
+        <span class="badge warn">⚠ 防雷：副廠蓋易鬆脫</span>
+      </div>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#wheels" target="_blank" rel="noopener">📖 選配指南：輪圈蓋怎麼選才不踩雷 →</a>
+    <p class="loc-line">📍 安裝位置：前後輪圈</p>
+    <p class="verdict">純外觀與風阻/續航的取捨，沒有絕對對錯。兩車 PCD 5×114.3、中心孔 64.1mm、螺絲 M14×1.5 規格相同，理論上鍛造輪圈基礎規格可共用，但 offset 與輪拱空間仍需依車型確認。</p>
+
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>方案</th><th>優點</th><th>缺點</th><th>適合客群</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">原廠 Aero 蓋 / Photon 輪圈蓋<span class="pick">★ 編輯推薦</span></td><td>原廠品質、貼合度最佳，官方有拆裝教學</td><td>價格較副廠高</td><td class="audience">不想冒掉落風險、重視原廠品質的人</td></tr>
+        <tr><td class="brand">副廠 ABS 輪圈蓋</td><td>便宜、選擇多，可模擬運動化輪圈外觀</td><td>品質參差，部分產品行駛中易鬆脫掉落</td><td class="audience">預算有限、願意花時間挑好評賣家的人</td></tr>
+        <tr><td class="brand">直上運動化鍛造輪圈</td><td>外觀升級明顯，部分減輕簧下重量</td><td>單價高昂，需另購合適尺寸輪胎</td><td class="audience">預算充足、想大幅升級外觀與操控的改裝派</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="consensus">
+      <li>Mobile01 實測：拆除 18吋 Aero 蓋後電耗約上升 3–4%（風阻增加）</li>
+      <li>拆蓋後務必到車輛選單更新輪圈設定，否則胎壓基準與續航估算會不準</li>
+      <li>副廠輪圈蓋最常見負評是卡扣鬆動掉落，建議選雙重固定（卡扣+背膠）款式</li>
+    </ul>
+
+    <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>PCD/中心孔/螺絲規格相同，但 Aero 蓋造型與尺寸依各車型原廠輪圈設計不同（Model 3 常見 18吋、Model Y 常見 19吋），蓋子無法直接共用。</span></div></div>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$500 – 6,000 <span>依原廠/副廠而定（4顆）</span></div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://shop.tesla.com/zh_tw/product/model-3-aero-wheel-cap-kit" target="_blank" rel="noopener">Tesla 原廠配件商店</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="wheels">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 6: 車標/卡鉗蓋 -->
+  <section class="category" id="badges" data-tags="可選">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">06 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="19" r="12"/><path d="M18 29 L14 43 L24 37 L34 43 L30 29"/></svg></span>
+          <h2 class="cat-title">車標／卡鉗蓋等外觀小物</h2>
+        </div>
+      </div>
+      <span class="badge optional">純選配</span>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#badges" target="_blank" rel="noopener">📖 選配指南：車標/卡鉗蓋怎麼選 →</a>
+    <p class="loc-line">📍 安裝位置：車尾車標、輪圈內側卡鉗</p>
+    <p class="verdict">純視覺效果，無實際煞車性能提升，社群討論熱度遠低於前五項，選購多憑個人審美。</p>
+
+    <ul class="consensus">
+      <li>卡鉗蓋：鋁合金材質、螺絲鎖固免傷卡鉗，純外觀升級</li>
+      <li>車標/輪圈中心蓋改色：壓克力或金屬材質換色小物</li>
+      <li>Tesla App「Paint Shop」可先數位模擬改色效果，再決定是否實際包膜</li>
+    </ul>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$300 – 2,000 <span>依配件種類</span></div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://www.momoshop.com.tw/TP/TP0000458/goodsDetail/TP00004580000244" target="_blank" rel="noopener">momo 卡鉗罩</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="badges">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 7: 遮陽簾 -->
+  <section class="category" id="sunshade" data-tags="必買,防雷">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">07 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 34 H42"/><path d="M6 34 C6 34 12 14 24 14 C36 14 42 34 42 34"/><path d="M14 34 C14 34 16 22 24 22 C32 22 34 34 34 34"/></svg></span>
+          <h2 class="cat-title">遮陽簾／遮陽網</h2>
+        </div>
+      </div>
+      <div class="cat-badges">
+        <span class="badge buy">必買（天窗尤其必買）</span>
+        <span class="badge warn">⚠ 防雷：硬式卡榫疑慮</span>
+      </div>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#sunshade" target="_blank" rel="noopener">📖 選配指南：遮陽簾怎麼選才不踩雷 →</a>
+    <p class="loc-line">📍 安裝位置：前擋、左右側車窗、全景天窗</p>
+    <p class="verdict"><strong>全景玻璃車頂面積大，台灣夏季日曬強烈，車主社群幾乎一致認為天窗遮陽簾是「上車第一件事」。</strong>能顯著降低頭頂悶熱感與座艙溫度，是隔熱紙以外最直接的降溫手段。</p>
+
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>類型</th><th>優點</th><th>缺點</th><th>適合客群</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">磁吸式（側窗）</td><td>遮光度高、貼合好、便宜</td><td>劣質磁鐵未包絨布可能刮傷車框；塑膠窗框無法吸附</td><td class="audience">預算有限、只想解決側窗曬的人</td></tr>
+        <tr><td class="brand">靜電吸盤式</td><td>免工具、通用性高</td><td>台灣夏天車內高溫下吸力明顯衰退甚至脫落，評價「幾乎不值得考慮」</td><td class="audience">不建議在台灣氣候下購買</td></tr>
+        <tr><td class="brand">卡扣／記憶金屬伸縮式（天窗主流）<span class="pick">★ 編輯推薦</span></td><td>免鑽孔、可反覆拆裝、貼合車頂弧度</td><td>比磁吸款貴；收納需要一點手感</td><td class="audience">天窗曬到受不了、願意多花點錢解決痛點的車主</td></tr>
+        <tr><td class="brand">電動遮陽簾（改裝）</td><td>質感接近原廠選配、開合免動手</td><td>費用高，需走線施工</td><td class="audience">預算充足、追求原廠級質感與便利性的車主</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="owner-quotes">
+      <li><b>PTT car板・銀布遮陽簾串</b><span>原 po 形容夏天玻璃車頂「身體是冷的、頭卻是熱的，感覺很奇妙」，因而推薦第三代拉簾式遮陽簾（布料混鋁材質，蝦皮約 6,000 多元含運）；回文則有人反駁指出舊款「銀布」不到 1,000 元就有效，「天窗再貴的隔熱紙都贏不了一千塊銀布」，形成低價銀布派與新款拉簾派的價格效能之爭。</span></li>
+      <li><b>DDCAR開箱・Jowua 拉簾式</b><span>Jowua 遮陽簾價格約原廠一半，記憶合金骨架可摺成蝴蝶形收納、附專用收納袋，安裝僅約 30 秒，裝上後「立即感受到降溫效果」且不影響採光；與原廠黑色遮陽簾相比，銀色鍍膜「網孔較小、隔熱效果較佳，但可視度略有犧牲」。</span></li>
+      <li><b>SPACE T LAB 實測報告</b><span>針對 Model 3/Y 手動與電動遮陽簾做地面測試評分：Model Y 電動版評分滿分 5、購買意願 4.3；手動版評分雖高但購買意願因價格而略降。多位測試者提出具體疑慮：「擔心側邊安全氣囊作動是否會受硬式卡榫遮陽簾影響」，長期使用後「Z 字型卡榫容易變形」，拆裝時也曾出現「卡扣膠條連同背膠一起脫落、車頂殘留膠痕」的案例。</span></li>
+      <li><b>資料性質提醒</b><span>部分產品開箱心得（DDCAR、SPACE T LAB）屬廠商合作或自家測試性質，用詞偏正面；PTT 車友討論則較中立，呈現真實的價格/效能拉鋸。</span></li>
+      <li><b>淘寶集運選項</b><span>淘寶上同款拉簾式/銀布遮陽簾價格通常比蝦皮轉賣款再便宜三到五成，但需透過集運、等待時間較長，且尺寸多半是大陸車型的通用款，套上台灣版 Model 3/Y 天窗邊緣密合度可能略有落差，建議先查賣場是否有「台灣版」「Highland/Juniper專用」字樣再下單。</span></li>
+    </ul>
+
+    <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>兩車天窗尺寸與車窗形狀不同，產品不通用；煥新版車頂線條也與舊款不同，選購時務必指定 Highland（2024+）或 Juniper（2025+）專用版本。</span></div></div>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$1,000 – 3,000 <span>依側窗/天窗款式</span></div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://cornpapa.tw/" target="_blank" rel="noopener">玉米爸 cornpapa</a>
+        <a class="link-chip" href="https://evwave.tw/collections/sunshades" target="_blank" rel="noopener">EVWave</a>
+        <a class="link-chip" href="https://global.jowua-life.com/collections/glass-roof-sunshade" target="_blank" rel="noopener">JOWUA Taiwan</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="sunshade">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 8: 無線充電板 -->
+  <section class="category" id="wireless-charge" data-tags="可選,防雷">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">08 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="15" y="18" width="18" height="26" rx="3"/><path d="M20 30 h8 M24 26 v8"/><path d="M16 14 a10 10 0 0 1 16 0"/><path d="M11 9 a17 17 0 0 1 26 0"/></svg></span>
+          <h2 class="cat-title">無線充電板</h2>
+        </div>
+      </div>
+      <div class="cat-badges">
+        <span class="badge need">看個人需求</span>
+        <span class="badge warn">⚠ 防雷：雜牌板發燙</span>
+      </div>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#wireless-charge" target="_blank" rel="noopener">📖 選配指南：無線充電板怎麼選才不踩雷 →</a>
+    <p class="loc-line">📍 安裝位置：中控台前方（原廠已內建雙充電板）</p>
+    <p class="verdict">Model Y 自上市即標配雙原廠無線充電板，Model 3 煥新版也在中央扶手前方新增雙充電板，<strong>並非「原廠沒有」，而是原廠款功率普通、無主動散熱，手機容易發燙降速</strong>——這才是副廠市場興盛的主因。</p>
+
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>方案</th><th>優點</th><th>缺點</th><th>適合客群</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">JOWUA 六維隱藏車架<span class="pick">★ 編輯推薦</span></td><td>半導體製冷+風扇主動散熱、MagSafe 磁吸穩定、支援 15W 快充</td><td>價格較高</td><td class="audience">常抱怨手機發燙、願意加價解決痛點的人</td></tr>
+        <tr><td class="brand">Tesery／TWRAPS／Aporia</td><td>雙充電座、部分支援 MagSafe 自動對位</td><td>多為海外賣家，需注意運費與年份適配</td><td class="audience">不介意等海外出貨、想比價的人</td></tr>
+        <tr><td class="brand">蝦皮無風扇雜牌</td><td>便宜</td><td>網友實測不到 10 分鐘就發燙，手機明顯降速</td><td class="audience">不建議購買，除非只是備用</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="owner-quotes">
+      <li><b>Mobile01・原廠充電板發熱</b><span>車主反映搭配特定手機時「手機會發燙、充電速度變慢」，實測手機殼溫度可達約 40°C；原因包含充電板對位不準、線圈沒對齊發熱增加，換用較低電流輸出的充電頭後溫度明顯下降。海外 Tesla Motors Club 論壇也有專門討論「Wireless charging in M3 makes phone very hot」的串，顯示是普遍設計限制而非個案。</span></li>
+      <li><b>CJay Tech 開箱・Jowua 製冷車架</b><span>作者實際使用 Jowua 無線充電板（支援 15W EPP 快充、具異物偵測與雙向通訊降低干擾）後認為比原廠面板「充電更穩、發熱感受較低」；定價約 NT$2,890。此類副廠散熱強化款式，正是針對前述發熱痛點而生的市場回應。</span></li>
+      <li><b>資料性質提醒</b><span>Jowua 相關開箱多為廠商合作內容，語氣偏正面，建議與 Mobile01/Tesla Motors Club 等中立車主討論串並列參考，不宜完全等同中立評測。</span></li>
+      <li><b>淘寶绿聯 UGREEN 系列</b><span>绿聯（UGREEN）在淘寶推出多款 Tesla Model 3/Y 專用磁吸無線充電板，作為國際 3C 品牌，品牌信賴度比一般無名雜牌高，但仍建議認明 Qi/Qi2 認證與是否有散熱設計，同一品牌不同代工款規格可能不同。</span></li>
+    </ul>
+
+    <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>中控台造型不同，充電板固定座與走線孔位需依車型分開選購；Highland 與 Juniper 改版後也與各自舊款不通用。</span></div></div>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$1,000 – 3,000</div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://global.jowua-life.com/" target="_blank" rel="noopener">JOWUA Taiwan</a>
+        <a class="link-chip" href="https://evwave.tw/" target="_blank" rel="noopener">EVWave</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="wireless-charge">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 9: 中控收納 -->
+  <section class="category" id="storage" data-tags="必買,防雷">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">09 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18 L12 40 H36 L40 18"/><path d="M6 18 H42"/><path d="M18 18 V10 H30 V18"/></svg></span>
+          <h2 class="cat-title">中控台收納盒／扶手收納</h2>
+        </div>
+      </div>
+      <div class="cat-badges">
+        <span class="badge buy">必買</span>
+        <span class="badge warn">⚠ 防雷：踩雷率最高</span>
+      </div>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#storage" target="_blank" rel="noopener">📖 選配指南：中控收納怎麼選才不踩雷 →</a>
+    <p class="loc-line">📍 安裝位置：中控台下方開放空間、中央扶手</p>
+    <p class="verdict"><strong>原廠中控台下方是大面積開放空間，雜物行車中容易滑動或掉落發出異音，是社群討論度最高的配件類別之一。</strong></p>
+
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>品牌</th><th>優點</th><th>缺點</th><th>適合客群</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">Tesla 原廠中控台托盤</td><td>公司貨、服貼度最佳</td><td>選項較少、價格不算便宜</td><td class="audience">不想冒相容性風險、想直接買原廠的人</td></tr>
+        <tr><td class="brand">JOWUA<span class="pick">★ 編輯推薦</span></td><td>依煥新版車型分開設計、食品級矽膠可水洗防異味</td><td>需依車型/年份精準選版</td><td class="audience">願意花時間核對年式、想要好清潔材質的人</td></tr>
+        <tr><td class="brand">蝦皮雜牌</td><td>選擇多、價格親民</td><td>品質參差，卡不緊易產生行車異音，相容性標示常不清楚</td><td class="audience">預算優先，能接受碰運氣的人</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="owner-quotes">
+      <li><b>DDCAR／芸芸電車日記・Jowua 中控收納組</b><span>車主形容收納盒「精準卡在中控兩側邊緣，穩固服貼，還能前後滑動」，上層食品級矽膠可拆下水洗；並比較舊款設計「之前的杯架中間有個卡榫卡住，比較不穩固，久了會卡髒污，清潔不易」，換成整體杯型設計後「髒了直接拿起來沖水」，實用性明顯提升。</span></li>
+      <li><b>相容性踩雷提醒</b><span>本類別是踩雷率最高的一類：多款熱銷品明確標註「不適合 Juniper（2025+）」或「不相容 2024 Model 3 Highland」，業界估計約僅 35% 舊款 Model Y 配件能沿用至 Juniper，購買前務必核對年式版本。</span></li>
+      <li><b>耐用度提醒</b><span>部分使用者反映早期卡扣式基座「久了會鬆動」，磁吸式基座普遍被認為比卡扣式更穩固耐用。</span></li>
+      <li><b>淘寶集運選項</b><span>淘寶上中控收納盒/杯架款式選擇最多、價格也最便宜，但正是這個類別「不適合煥新版」踩雷案例最集中的地方——賣場常用大陸車型年式標示，台灣買家很容易誤判，下單前務必找有明確標示「Highland 2024+」或「Juniper 2025+」字樣的賣場。</span></li>
+    </ul>
+
+    <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>兩車中控台造型不共用，需分開選購；各自煥新版（Highland／Juniper）中控結構也改版，與舊款不通用，購買前務必核對年式。</span></div></div>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$500 – 2,500 <span>單品～整組</span></div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://shop.tesla.com/zh_tw/category/vehicle-accessories" target="_blank" rel="noopener">Tesla 原廠配件商店</a>
+        <a class="link-chip" href="https://global.jowua-life.com/collections/center-console-organizer" target="_blank" rel="noopener">JOWUA 中控配件</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="storage">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 10: 家用充電 -->
+  <section class="category" id="home-charger" data-tags="必買">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">10 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 V16 M30 6 V16"/><rect x="12" y="16" width="24" height="14" rx="3"/><path d="M24 30 V36"/><circle cx="24" cy="41" r="4"/></svg></span>
+          <h2 class="cat-title">家用充電方案</h2>
+        </div>
+      </div>
+      <span class="badge buy">有固定車位者必裝</span>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#home-charger" target="_blank" rel="noopener">📖 選配指南：家用充電怎麼選 →</a>
+    <p class="loc-line">📍 安裝位置：家中車位牆面，接車輛後保桿右側充電孔</p>
+    <p class="verdict">慢充過夜對電池健康較友善、離峰電價低廉（約 NT$1.7–2/度），<strong>社群普遍建議「能裝就早裝」</strong>，因社區申請門檻與工料成本近年呈上升趨勢。</p>
+
+    <ol class="consensus" style="list-style:decimal; padding-left:18px;">
+      <li style="padding-left:2px;">確認車位條件：獨棟最單純；公寓需一樓有車位；大樓需先取得管委會同意</li>
+      <li style="padding-left:2px;">安裝商現場勘查，評估電表到車位的配線距離</li>
+      <li style="padding-left:2px;">視現場容量決定是否需向台電申請增設電力容量／獨立電表</li>
+      <li style="padding-left:2px;">選擇規格：主流 220V 單相 32A（7kW）</li>
+      <li style="padding-left:2px;">安裝完成後透過 Tesla App 連接家用 WiFi 完成註冊綁定</li>
+    </ol>
+
+    <ul class="owner-quotes">
+      <li><b>Mobile01・家充安裝費用分享串</b><span>車主分享的安裝報價區間從 NT$7,875 到 NT$64,045 不等，差異主要來自配線長度與是否需要鑽牆打洞；有透天車主分享完整流程：向台電申請 50A 專用電表→裝設電表箱與配線→鑽牆孔（約 5cm 直徑、深 20cm）→配置開關箱與 50A 無熔絲開關→最後安裝原廠壁掛座。原廠保固交車起 48 個月，透過 Tesla 認證安裝顧問施工另享 24 個月安裝保固。</span></li>
+      <li><b>跳電實際案例</b><span>有車主分享「在外面公有停車場用 32A 充電，不用幾分鐘就跳電，後來把電流調降到 24A 就不會跳電」，提醒原因通常是既有迴路容量不足而非壁充故障，社區大樓加裝前務必先確認迴路餘裕。</span></li>
+      <li><b>PTT・旅充 vs 壁充的取捨</b><span>多位車主認為若車位允許插座且無跳電疑慮，日常僅需 7–10 小時可充飽，旅充攜帶方便、故障可直接寄修不用動土木；壁充則適合固定車位長期使用，但需承擔鑽牆、社區溝通與較高的一次性安裝成本。</span></li>
+      <li><b>資料缺口誠實說明</b><span>目前公開繁中論壇上針對副廠壁掛充電座與原廠的直接比較心得非常稀少，多數台灣車主討論仍集中在「原廠壁充 vs 隨車旅充」，而非原廠與副廠壁充的比較，此處如實反映此資料空缺。</span></li>
+    </ul>
+
+    <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>無差異，Wall Connector 與家充申請流程適用所有 Tesla 車型。</span></div></div>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$50,000 – 100,000 <span>整套安裝（因地而異）</span></div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://www.tesla.com/zh_TW/support/certified-installers?productType=homecharging" target="_blank" rel="noopener">Tesla 認證安裝商查詢</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="home-charger">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 11: Sentry/行車紀錄 -->
+  <section class="category" id="sentry" data-tags="必買,防雷">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">11 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24 C10 14 38 14 44 24 C38 34 10 34 4 24 Z"/><circle cx="24" cy="24" r="6"/></svg></span>
+          <h2 class="cat-title">Sentry Mode／行車紀錄周邊</h2>
+        </div>
+      </div>
+      <div class="cat-badges">
+        <span class="badge buy">USB 隨身碟必買</span>
+        <span class="badge warn">⚠ 防雷：雜牌速度灌水</span>
+      </div>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#sentry" target="_blank" rel="noopener">📖 選配指南：行車紀錄/哨兵儲存裝置怎麼選 →</a>
+    <p class="loc-line">📍 安裝位置：USB 插槽（中控台內）、四周鏡頭已內建（B柱／保桿／葉子板／車內後視鏡）</p>
+    <p class="verdict">官方最低需求：容量 ≥64GB、持續寫入速度 ≥4MB/s。<strong>關鍵指標是 TBW（累積可寫入量）而非傳輸速度</strong>，因哨兵模式是持續覆蓋寫入。額外行車記錄器則看個人需求。</p>
+
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>方案</th><th>規格重點</th><th>參考價</th><th>適合客群</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">創見 JetFlash 920（128/256GB）</td><td>台灣品牌、高速高耐用</td><td>NT$500–1,200</td><td class="audience">只想跑基本哨兵/行車記錄的一般車主</td></tr>
+        <tr><td class="brand">Samsung BAR Plus USB 3.1<span class="pick">★ 編輯推薦</span></td><td>與 Tesla 原廠隨身碟同款</td><td>NT$400–800</td><td class="audience">想要原廠同等品質但價格砍半的人</td></tr>
+        <tr><td class="brand">WD Purple SC QD101 1TB</td><td>監控導向 SSD，512 TBW</td><td>NT$7,400–9,800</td><td class="audience">想長時間保留哨兵錄影、預算充足的人</td></tr>
+        <tr><td class="brand">WD Red SN700 1TB（需外接盒）</td><td>2,000 TBW 極限耐寫</td><td>NT$4,400–6,500</td><td class="audience">重度使用、想要最耐寫規格的科技愛好者</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="owner-quotes">
+      <li><b>Mobile01・三星隨身碟開箱</b><span>有車主發現「特斯拉官方隨身碟其實與 Samsung BAR Plus USB 3.1 是同款」，但售價只要一半，不少車主因此轉買 Samsung BAR Plus 取代原廠款；也有車主進一步升級 Samsung T7 Shield 1TB 行動 SSD，理由是「128GB 容量對哨兵模式錄影來說偏小，很快就會被洗掉舊片段」，換大容量後保存時間明顯拉長、讀寫更穩定不易掉幀。</span></li>
+      <li><b>DDCAR・近期集體故障案例</b><span>多位車主「不約而同」發現隨身碟忽然無法讀取，不只隨身碟，連 SSD、SD 卡都出現同樣狀況，畫面上行車記錄器圖示會「突然顯示一個 X」，錄影與哨兵模式都無法寫入；Tesla 官方後來承認是軟體問題，當下唯一解法是重新啟動觸控螢幕，並表示會釋出 OTA 修復——這是近期規模較大、跨多位車主反映的真實故障事件。</span></li>
+      <li><b>常見踩雷提醒</b><span>便宜雜牌隨身碟常「標示速度灌水」，實際持續寫入速度達不到 4MB/s 門檻，導致多鏡頭同時錄影時掉幀或寫入錯誤，社群一致提醒不要買太便宜的隨身碟。</span></li>
+    </ul>
+
+    <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>儲存裝置需求規格相同，無差異；行車記錄器走線位置依車型略有不同，建議請安裝店依車型施工。</span></div></div>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$500 – 10,000 <span>隨身碟～SSD～副廠行車記錄器</span></div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://shop.tesla.com/" target="_blank" rel="noopener">Tesla 官方配件商店</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="sentry">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 12: 手機架 -->
+  <section class="category" id="phone-mount" data-tags="必買,防雷">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">12 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="6" width="16" height="26" rx="3"/><path d="M24 32 V38 M16 42 H32"/></svg></span>
+          <h2 class="cat-title">車用手機架</h2>
+        </div>
+      </div>
+      <div class="cat-badges">
+        <span class="badge buy">必買</span>
+        <span class="badge warn">⚠ 防雷：夾式斷裂/吸盤脫落</span>
+      </div>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#phone-mount" target="_blank" rel="noopener">📖 選配指南：手機架怎麼選才不踩雷 →</a>
+    <p class="loc-line">📍 安裝位置：出風口、螢幕旁／中控隱藏支臂</p>
+    <p class="verdict">Tesla 導航/音樂/通話高度依賴手機投屏與連線，<strong>車主幾乎人手一組手機架。</strong></p>
+
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>類型</th><th>優點</th><th>缺點</th><th>適合客群</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">出風口夾式</td><td>便宜、安裝快速、通路多</td><td>久了葉片會鬆脫、手機重量易導致垂頭</td><td class="audience">預算有限、能接受定期更換的人</td></tr>
+        <tr><td class="brand">隱藏伸縮支臂式（JOWUA等）<span class="pick">★ 編輯推薦</span></td><td>服貼車內設計、角度可調、可整合 MagSafe+主動散熱充電</td><td>價格較高</td><td class="audience">已經吃過出風口夾斷裂虧、想一次解決的人</td></tr>
+        <tr><td class="brand">淘寶 绿聯 UGREEN LP789</td><td>MagSafe 磁吸、360度旋轉、卡扣式安裝，國際知名 3C 品牌品質較有保障</td><td>需自行確認是否為台灣代理管道，集運或水貨保固較模糊</td><td class="audience">熟悉 3C 品牌、想要磁吸款但預算沒到 JOWUA 等級的人</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="owner-quotes">
+      <li><b>PTT car板・車用手機架苦惱許久</b><span>原 po 是先前手機架多次掉落的受害者，回文中多位網友表示磁吸式「從沒掉過」、「很穩」，並建議「用 MagSafe 就不會想再用夾的」；另一篇〈車用手機架真的有穩的嗎〉原 po 抱怨蝦皮評價「多為洗評」，回文推薦百元價位的 Sumitap 磁吸架「穩到不行」，以及 Ram Mount、Proclip、Quad Lock、Peak Design 等中高端選項，核心結論是「價格大致決定穩定度」，但也有例外。</span></li>
+      <li><b>出風口夾式的具體失敗案例</b><span>同兩篇 PTT 討論皆提到出風口夾式「垂頭」下垂的問題，有網友分享「朋友的車裝了斷葉片」的具體案例；Mobile01〈手機支架夾出風口，葉片容易斷?〉主題也印證這是普遍疑慮，Tesla 直立式出風口同樣受影響。</span></li>
+      <li><b>吸盤式的日曬失效</b><span>兩篇 PTT 討論一致認為吸盤式便宜（約百元），但「曝曬後粘性下降，容易脫落或倒塌」，Dcard 上也有車主反映「夏天停在戶外吸盤整個融化脫落」的案例，長期日曬是主要失效原因。</span></li>
+    </ul>
+
+    <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>多數品牌依車型分開設計款式，中控/螢幕位置與出風口形狀略有差異；Juniper（2025+）中控台改版後舊款支架不一定相容。</span></div></div>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$300 – 2,500 <span>出風口夾式～隱藏支臂整合款</span></div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://muyou.tw/product/teslaphone/" target="_blank" rel="noopener">MU muyou.tw</a>
+        <a class="link-chip" href="https://global.jowua-life.com/collections/car-mount" target="_blank" rel="noopener">JOWUA Taiwan</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="phone-mount">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 13: 後行李廂收納 -->
+  <section class="category" id="trunk-organizer" data-tags="可選">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">13 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 H40 L36 40 H12 Z"/><path d="M24 16 V40"/></svg></span>
+          <h2 class="cat-title">後行李廂收納盒</h2>
+        </div>
+      </div>
+      <span class="badge need">選配（依載物習慣）</span>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#trunk-organizer" target="_blank" rel="noopener">📖 選配指南：後廂收納怎麼選 →</a>
+    <p class="loc-line">📍 安裝位置：後行李廂</p>
+    <p class="verdict">對常買菜、露營、載運動器材的車主實用性高，<strong>但非所有車主都有強烈需求。</strong></p>
+
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>品牌</th><th>優點</th><th>缺點</th><th>適合客群</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">Tesla 原廠儲物盒</td><td>防潑水橡膠材質、含上蓋、原廠質感</td><td>選項較少、單價偏高</td><td class="audience">重視質感、不在意多花錢的車主</td></tr>
+        <tr><td class="brand">JOWUA 行李廂全套組合<span class="pick">★ 編輯推薦</span></td><td>已針對 Juniper 優化版型、常搭配防水地墊促銷組合，CP值高</td><td>需依車型/年式選版本</td><td class="audience">常載寵物/戶外用品、想一次買齊的家庭車主</td></tr>
+        <tr><td class="brand">玉米爸／EVWave</td><td>側邊收納盒、分隔收納盒選擇多</td><td>品項分散，需分別挑選前廂/後廂/側邊款式</td><td class="audience">想針對特定收納需求單買單品的人</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="owner-quotes">
+      <li><b>綜合車主心得・分隔收納實用性</b><span>有車主分享用防潑水橡膠材質收納盒收納「洗車用品、雨傘、跑鞋」，優點是「不怕水，髒了整個拿起來沖水」，解決原廠後廂沒有分隔、雜物滾動的問題；分隔式設計防止購物袋傾倒滑動，是討論度最高的實用功能。</span></li>
+      <li><b>CJay Tech 開箱・原廠款</b><span>開箱心得指出原廠儲物盒尺寸服貼、做工細緻，但價格明顯高於副廠同類產品，多數車主會在「服貼精緻度」與「性價比」間取捨。</span></li>
+      <li><b>Model Y 隱密性痛點</b><span>車主反映 Model Y 後廂沒有原廠遮物簾/捲簾，隱密性與隔音是常見缺點，這也是後廂收納盒/隔簾類配件熱銷的背景原因之一。</span></li>
+    </ul>
+
+    <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>Model 3 行李廂較淺較規則，Model Y 掀背式空間大、形狀不同，收納盒/地墊組完全不通用；Model Y 舊款與煥新版 Juniper 行李廂內部形狀也有差異，不共用版型。</span></div></div>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$800 – 7,000 <span>單一儲物盒～全套組合</span></div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://shop.tesla.com/zh_tw/product/model-y-trunk-storage-bins" target="_blank" rel="noopener">Tesla 原廠配件商店</a>
+        <a class="link-chip" href="https://global.jowua-life.com/products/model-y-trunk-combo-1" target="_blank" rel="noopener">JOWUA Taiwan</a>
+        <a class="link-chip" href="https://cornpapa.tw/" target="_blank" rel="noopener">玉米爸 cornpapa</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="trunk-organizer">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 14: 擋泥板 -->
+  <section class="category" id="mudflaps" data-tags="必買,防雷">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">14 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26 A18 18 0 0 1 42 26"/><rect x="14" y="26" width="10" height="16" rx="2"/></svg></span>
+          <h2 class="cat-title">擋泥板</h2>
+        </div>
+      </div>
+      <div class="cat-badges">
+        <span class="badge buy">必買</span>
+        <span class="badge warn">⚠ 防雷：年式不合</span>
+      </div>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#mudflaps" target="_blank" rel="noopener">📖 選配指南：擋泥板怎麼選 →</a>
+    <p class="loc-line">📍 安裝位置：前後輪拱下緣</p>
+    <p class="verdict"><strong>台灣多雨，沒有擋泥板下雨天側裙很快就髒，是不少車主雨天後才後悔沒早裝的配件之一。</strong>能有效阻擋輪胎捲起的沙塵與泥水噴濺車身側面。</p>
+
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>方案</th><th>優點</th><th>缺點</th><th>適合客群</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">Tesla 原廠擋泥板（Highland/Juniper）<span class="pick">★ 編輯推薦</span></td><td>原廠開模服貼度最佳，PP+TPE 材質耐用防刮有彈韌性</td><td>價格較副廠高</td><td class="audience">不想冒相容性風險、重視原廠質感的車主</td></tr>
+        <tr><td class="brand">3W 免打孔擋泥板（淘寶／EVWave 代理）</td><td>免鑽孔安裝，台灣有代理版本，真實車主實測有感</td><td>需確認是否對應煥新版年式</td><td class="audience">想免鑽孔、預算中等的車主</td></tr>
+        <tr><td class="brand">蝦皮／BigGo 副廠款（碳纖紋/ABS/軟膠）</td><td>選擇多、價格親民</td><td>材質與服貼度參差，部分軟膠款久了會翹起</td><td class="audience">預算有限、能接受外觀效果打折的車主</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="owner-quotes">
+      <li><b>特斯拉一號・3W 免打孔擋泥板實測</b><span>車主原本覺得擋泥板「多此一舉」，直到某次雨天親身經歷側裙被泥水噴得又髒又臭，才體會到擋泥板的實用性，形容裝上 3W 免打孔擋泥板後是「雨天給我正義的鐵拳」——不只是裝飾，是真的有用，能避免每次下雨就得重洗側裙。</span></li>
+    </ul>
+
+    <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>兩車輪拱形狀不同，擋泥板無法共用；Highland／Juniper 煥新版輪拱造型改版，與各自舊款也不通用，選購時務必核對年式。</span></div></div>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$800 – 2,500 <span>前後輪一組</span></div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://shop.tesla.com/zh_tw/product/model-y-mud-flaps" target="_blank" rel="noopener">Tesla 原廠配件商店</a>
+        <a class="link-chip" href="https://evwave.tw/products/tesla-model-y-juniper-oem-mud-flaps" target="_blank" rel="noopener">EVWave</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="mudflaps">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 15: 防蟲網 -->
+  <section class="category" id="bugnet" data-tags="可選">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">15 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="34" height="34" rx="3"/><path d="M7 17h34M7 27h34M7 37h34M17 7v34M27 7v34M37 7v34"/></svg></span>
+          <h2 class="cat-title">防蟲網</h2>
+        </div>
+      </div>
+      <span class="badge need">看個人需求</span>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#bugnet" target="_blank" rel="noopener">📖 選配指南：防蟲網怎麼選 →</a>
+    <p class="loc-line">📍 安裝位置：前保桿下方進氣口／水箱護網</p>
+    <p class="verdict">本質是「阻擋雜物進入冷排與進氣區」的防護件，不是性能或美觀件。<strong>是否值得裝，取決於用車環境</strong>——原廠保養端傾向不建議裝，因為更在意整體散熱穩定與後續清潔維護責任。</p>
+
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>方案</th><th>優點</th><th>缺點</th><th>適合客群</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">粗網（單層鋁網）<span class="pick">★ 編輯推薦</span></td><td>主要擋大顆雜物，較不影響進風，車友普遍推薦保留這層</td><td>對細小蟲屍/棉絮阻擋效果有限</td><td class="audience">只想基本防護、不想犧牲散熱的人</td></tr>
+        <tr><td class="brand">細網（雙層含防蟲紗）</td><td>防蟲效果更完整</td><td>較容易略微影響進風，需要更頻繁清潔</td><td class="audience">常停樹下、常跑山區、蟲屍困擾嚴重的車主</td></tr>
+        <tr><td class="brand">EVWave 可拆卸式防蟲鋁網</td><td>工廠嚴選、可拆卸方便定期清潔</td><td>—</td><td class="audience">想要方便清潔、不想固定死的人</td></tr>
+        <tr><td class="brand">淘寶水箱中網進氣口保護罩</td><td>選擇多、價格便宜</td><td>開孔位置與服貼度落差大，需自行確認對應年式</td><td class="audience">預算有限、能接受自行修剪調整的人</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="owner-quotes">
+      <li><b>懂车帝・防蟲網必要性討論</b><span>有車主指出雖然原廠保養手冊沒特別要求安裝，但實際跑山路後發現冷排卡了不少蟲屍與植物碎屑，認為值得裝；也有車主的選擇很務實：「像常停樹下、常跑山區、車上常見蟲屍的人就覺得值得；平常多在市區、洗車又勤的人就覺得麻煩」。</span></li>
+      <li><b>特斯拉一號・粗網細網取捨</b><span>車友常說最穩的做法是保留粗網、拿掉細網，因為粗網主要負責擋大顆雜物，細網才是比較容易影響進風的部分；文章也提醒真正的問題不是施工，而是後續你願不願意定期回廠清理，畢竟累積的蟲屍與棉絮不是用眼睛看就能判斷。</span></li>
+    </ul>
+
+    <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>前保桿進氣口造型依煥新版不同，需選對應年式版型；Model 3 與 Model Y 開孔形狀也不同，無法共用。</span></div></div>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$500 – 1,500</div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://www.momoshop.com.tw/TP/TP0001468/goodsDetail/TP00014680000056" target="_blank" rel="noopener">momo EVWave旗艦店</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="bugnet">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 16: 冷氣保護罩 -->
+  <section class="category" id="ac-cover" data-tags="可選">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">16 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 L40 11 V22 C40 32 33 39 24 43 C15 39 8 32 8 22 V11 Z"/><path d="M15 20h18M15 26h18M15 32h14"/></svg></span>
+          <h2 class="cat-title">冷氣保護罩</h2>
+        </div>
+      </div>
+      <span class="badge need">看個人需求（資料有限）</span>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#ac-cover" target="_blank" rel="noopener">📖 選配指南：冷氣保護罩怎麼選 →</a>
+    <p class="loc-line">📍 安裝位置：冷氣濾網艙（手套箱內側）、前方冷凝器區域</p>
+    <p class="verdict">這個品類在台灣車主論壇上的討論度遠低於其他配件。<strong>多數車主提到的其實是「冷氣濾網」定期更換或「冷氣系統保養」（清潔散熱片、蒸發器），而不是一個獨立販售的「保護罩」商品</strong>；若你指的是保護前方冷凝器/散熱排的護網，概念上與防蟲網高度重疊，可合併參考上一項。</p>
+
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>方案</th><th>優點</th><th>缺點</th><th>適合客群</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">Tesla 原廠冷氣濾網（兩件組）<span class="pick">★ 編輯推薦</span></td><td>官方原廠，可阻擋花粉/工業污染物/道路灰塵，官方建議每兩年更換</td><td>屬濾網而非防撞保護罩，無法阻擋外部撞擊或蟲害</td><td class="audience">所有車主的基本保養項目</td></tr>
+        <tr><td class="brand">全車系冷氣系統保養方案（Tesla 台灣官方）</td><td>包含測試、散熱片清潔、蒸發器清潔、除臭，對應台灣悶熱潮濕氣候</td><td>需定期付費保養，非一次性配件</td><td class="audience">在意車內空調異味、悶熱潮濕環境重度使用的車主</td></tr>
+        <tr><td class="brand">防蟲網／水箱護網（見上一項）</td><td>可從外部阻擋雜物進入冷凝器</td><td>效果與防蟲網類別重疊</td><td class="audience">想從源頭減少冷排髒污的車主</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="owner-quotes">
+      <li><b>資料蒐集誠實說明</b><span>搜尋公開論壇後發現，這個品類目前沒有查到明確、獨立的「冷氣保護罩」熱銷商品或車主實測心得；台灣特斯拉官方有推出全車系冷氣系統保養方案（含蒸發器清潔），車主 Facebook 社團也有討論冷氣異味/壓縮機噪音的保養案例，但都不是「保護罩」這種一次性配件。如果你買到或看過具體的「冷氣保護罩」商品，歡迎透過下方留言分享連結，我們會更新這個段落。</span></li>
+    </ul>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$500 – 1,000 <span>冷氣濾網兩件組（保養方案價格依店家報價）</span></div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://shop.tesla.com/product/model-3_y-air-filter" target="_blank" rel="noopener">Tesla 原廠冷氣濾網</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="ac-cover">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 17: 腳踏板 -->
+  <section class="category" id="side-step" data-tags="可選">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">17 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="21" width="38" height="7" rx="2"/><path d="M13 28v9M35 28v9"/></svg></span>
+          <h2 class="cat-title">腳踏板（迎賓踏板）</h2>
+        </div>
+      </div>
+      <span class="badge need">選配（純外觀升級）</span>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#side-step" target="_blank" rel="noopener">📖 選配指南：腳踏板怎麼選 →</a>
+    <p class="loc-line">📍 安裝位置：左右車門下緣門檻</p>
+    <p class="verdict">官方迎賓踏板具備照明功能，每塊踏板搭配磁控開關、由自有電池供電、不佔用車輛電力，<strong>是進出車艙時的質感細節提升，以外觀與門檻烤漆保護為主，非結構性配件</strong>。</p>
+
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>方案</th><th>優點</th><th>缺點</th><th>適合客群</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">Tesla 原廠迎賓踏板<span class="pick">★ 編輯推薦</span></td><td>磁控開關 LED 照明、電池供電不耗車輛電力、原廠質感與服貼度最佳</td><td>價格較高</td><td class="audience">重視原廠質感與整合度的車主</td></tr>
+        <tr><td class="brand">副廠不鏽鋼／碳纖紋踏板</td><td>價格便宜、選擇多（素色/LOGO款/發光款）</td><td>亮度與電源接法品質參差，部分需另接車內電源</td><td class="audience">預算有限、想要基本門檻刮痕保護的車主</td></tr>
+        <tr><td class="brand">淘寶迎賓踏板</td><td>款式最多，常有客製化 LOGO 選項</td><td>需集運，電源接法可能與台版車輛不同，需自行確認</td><td class="audience">喜歡客製化圖案、能接受自行安裝除錯的人</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="owner-quotes">
+      <li><b>資料蒐集誠實說明</b><span>這個品類目前公開論壇上的具體車主使用心得不多，多數資訊來自官方商店與淘寶賣場的產品說明，尚未蒐集到大量長期使用回饋。如果你有實際安裝經驗（例如副廠款的照明持久度、防水性），歡迎透過下方留言分享，我們會更新這個段落。</span></li>
+    </ul>
+
+    <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>兩車車門下緣造型不同，踏板無法共用；煥新版車身腰線也可能略有差異，選購時需核對車型與年式。</span></div></div>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$800 – 3,000 <span>一對</span></div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://shop.tesla.com/zh_tw/product/model-y-illuminated-door-sills" target="_blank" rel="noopener">Tesla 原廠配件商店</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="side-step">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <!-- 18: 飲料杯套 -->
+  <section class="category" id="cupholder" data-tags="可選">
+    <div class="cat-head">
+      <div>
+        <div class="cat-num">18 / 18</div>
+        <div class="cat-title-row">
+          <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10h18l-3 27a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z"/><path d="M13 16h22"/></svg></span>
+          <h2 class="cat-title">飲料杯套</h2>
+        </div>
+      </div>
+      <span class="badge need">選配（CP值高）</span>
+    </div>
+    <a class="guide-link" href="encyclopedia.html#cupholder" target="_blank" rel="noopener">📖 選配指南：飲料杯套怎麼選 →</a>
+    <p class="loc-line">📍 安裝位置：中控台前排杯架</p>
+    <p class="verdict">原廠中控杯架偏深、瓶身較細的飲料容易搖晃噴濺，<strong>矽膠杯套/限位器是低成本解決方案，清洗也方便</strong>。</p>
+
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>方案</th><th>優點</th><th>缺點</th><th>適合客群</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">Jowua 杯架組<span class="pick">★ 編輯推薦</span></td><td>專車設計、可拆洗、材質耐用</td><td>價格較蝦皮雜牌高</td><td class="audience">願意多花一點錢求貼合度的車主</td></tr>
+        <tr><td class="brand">淘寶／蝦皮矽膠杯套</td><td>便宜、TPE環保材質、防搖晃限位、好清洗</td><td>品牌雜，部分尺寸與新款車型中控杯架深度不完全吻合</td><td class="audience">預算優先、想解決基本晃動問題的車主</td></tr>
+        <tr><td class="brand">跨境款（熊貓造型等特殊款式）</td><td>造型選擇多，常與收納盒整合設計</td><td>需注意是否適用煥新版，部分商品明確標示不適合 2024 Model 3 Highland</td><td class="audience">喜歡特別造型、願意跨境購買的車主</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="owner-quotes">
+      <li><b>YouTube Shorts・高雄車主分享</b><span>有車主分享自己選購杯架限位器的心得，強調「防搖晃、好清洗、TPE環保材質」是主要考量，而非造型好不好看。</span></li>
+      <li><b>相容性提醒</b><span>部分跨境款式（如熊貓造型杯架）明確標示「不適合 2024 Model 3 Highland」，顯示這個看似不起眼的小配件，也存在世代不相容問題，下單前一樣要核對年式。</span></li>
+    </ul>
+
+    <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>中控杯架深度與位置依煥新版設計可能不同，選購前需核對車型與年式。</span></div></div>
+
+    <div class="buy-row">
+      <div class="price-tag">NT$300 – 1,200</div>
+      <div class="link-chips">
+        <a class="link-chip" href="https://global.jowua-life.com/products/cup-holder-set" target="_blank" rel="noopener">JOWUA Taiwan</a>
+        <a class="link-chip" href="https://www.qek888.com/products/ts05" target="_blank" rel="noopener">QEK888</a>
+      </div>
+    </div>
+
+    <details class="owner-board" data-category="cupholder">
+      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <div class="owner-board-body">
+        <ul class="submitted-list" data-list></ul>
+        <p class="submitted-empty" data-empty>這台瀏覽器還沒有你提交過的心得，送出後會顯示在這裡。</p>
+        <form class="feedback-form" data-form>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+          </div>
+          <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
+          <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
+          <button type="submit" class="fb-submit">送出心得</button>
+          <p class="fb-hint">送出後會先顯示在你自己的瀏覽器裡，同時開啟 email 寄給網站作者，作者會定期整理成正式的車主留言。</p>
+        </form>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <p class="disclaimer">價格為蒐集自公開網路的參考區間，實際報價請以店家現場丈量為準；歡迎在你的車友社團留言補充最新心得。</p>
+    <p>資料來源涵蓋 Mobile01 Tesla 板、U-CAR、DDCAR、蝦皮/momo 商品頁與各品牌官方網站，蒐集時間 2026 年 7 月。</p>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var id = link.getAttribute('href').slice(1);
+        var target = id && document.getElementById(id);
+        if (!target) { return; }
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', '#' + id);
+      });
+    });
+  })();
+  (function () {
+    var chips = document.querySelectorAll('.chip');
+    var cats = document.querySelectorAll('.category');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.classList.remove('active'); });
+        chip.classList.add('active');
+        var tag = chip.getAttribute('data-tag');
+        if (tag === '全部') {
+          cats.forEach(function (c) { c.classList.remove('hide'); });
+          return;
+        }
+        cats.forEach(function (c) {
+          var tags = (c.getAttribute('data-tags') || '').split(',');
+          c.classList.toggle('hide', tags.indexOf(tag) === -1);
+        });
+      });
+    });
+  })();
+
+  (function () {
+    var FEEDBACK_EMAIL = 'chenyin.yo@gmail.com';
+    var STORAGE_PREFIX = 'tesla-guide-fb-';
+    var CATEGORY_LABEL = {
+      'tint': '隔熱紙', 'ppf': '包膜／PPF', 'mats': '腳踏墊', 'screen': '螢幕保護貼',
+      'wheels': '輪圈蓋', 'badges': '車標／卡鉗蓋', 'sunshade': '遮陽簾',
+      'wireless-charge': '無線充電板', 'storage': '中控收納', 'home-charger': '家用充電',
+      'sentry': '行車紀錄／哨兵', 'phone-mount': '手機架', 'trunk-organizer': '後行李廂收納'
+    };
+
+    function escapeHtml(str) {
+      var div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function loadComments(category) {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_PREFIX + category) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveComments(category, list) {
+      localStorage.setItem(STORAGE_PREFIX + category, JSON.stringify(list));
+    }
+
+    function renderList(board) {
+      var category = board.getAttribute('data-category');
+      var list = loadComments(category);
+      var listEl = board.querySelector('[data-list]');
+      var emptyEl = board.querySelector('[data-empty]');
+      listEl.innerHTML = '';
+      if (list.length === 0) {
+        emptyEl.style.display = '';
+        return;
+      }
+      emptyEl.style.display = 'none';
+      list.slice().reverse().forEach(function (item) {
+        var li = document.createElement('li');
+        var tagClass = item.sentiment === 'positive' ? 'pos' : 'neg';
+        var tagLabel = item.sentiment === 'positive' ? '👍 正評' : '👎 負評';
+        var name = item.name ? escapeHtml(item.name) : '匿名車主';
+        var date = new Date(item.ts);
+        var dateStr = date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate();
+        li.innerHTML = '<span class="s-meta"><span class="s-tag ' + tagClass + '">' + tagLabel + '</span>' + name + ' · ' + dateStr + '</span><span>' + escapeHtml(item.text) + '</span>';
+        listEl.appendChild(li);
+      });
+    }
+
+    document.querySelectorAll('.owner-board').forEach(function (board) {
+      renderList(board);
+
+      var segBtns = board.querySelectorAll('.seg-btn');
+      segBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          segBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+        });
+      });
+
+      var form = board.querySelector('[data-form]');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var category = board.getAttribute('data-category');
+        var categoryLabel = CATEGORY_LABEL[category] || category;
+        var activeSeg = board.querySelector('.seg-btn.active');
+        var sentiment = activeSeg ? activeSeg.getAttribute('data-sentiment') : 'positive';
+        var nameInput = form.querySelector('.fb-name');
+        var textInput = form.querySelector('.fb-text');
+        var name = nameInput.value.trim();
+        var text = textInput.value.trim();
+        if (!text) { return; }
+
+        var list = loadComments(category);
+        list.push({ sentiment: sentiment, name: name, text: text, ts: Date.now() });
+        saveComments(category, list);
+        renderList(board);
+
+        var subject = '[Tesla配件回饋] ' + categoryLabel + '（' + (sentiment === 'positive' ? '正評' : '負評') + '）';
+        var body = '配件類別：' + categoryLabel + '\n評價：' + (sentiment === 'positive' ? '正評' : '負評') + '\n暱稱：' + (name || '匿名') + '\n\n心得內容：\n' + text;
+        var mailto = 'mailto:' + FEEDBACK_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        window.location.href = mailto;
+
+        nameInput.value = '';
+        textInput.value = '';
+        segBtns.forEach(function (b) { b.classList.remove('active'); });
+        board.querySelector('.seg-btn[data-sentiment="positive"]').classList.add('active');
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
