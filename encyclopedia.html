@@ -36,10 +36,20 @@
   .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
 
   .nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
-  .nav-inner { max-width: 880px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .nav-inner { max-width: 880px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
   .wordmark { font-family: var(--font-display); font-weight: 800; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
   .back-link { font-size: 13px; font-weight: 600; color: var(--text-secondary); text-decoration: none; }
   .back-link:hover { color: var(--accent); }
+  .site-nav { display: flex; gap: 3px; background: var(--badge-neutral-bg); border-radius: 999px; padding: 3px; flex: none; }
+  .site-nav-link { font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; text-decoration: none; color: var(--text-secondary); white-space: nowrap; }
+  .site-nav-link.active { background: var(--text); color: var(--bg); }
+  :root[data-theme="dark"] .site-nav-link.active { background: var(--accent); color: var(--accent-contrast); }
+  .theme-toggle {
+    flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--bg-elevated); color: var(--text); cursor: pointer; font-size: 15px;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .theme-toggle:hover { border-color: var(--accent); }
 
   .hero { padding: 56px 0 32px; }
   .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 14px; }
@@ -73,11 +83,22 @@
 </head>
 <body>
 
+<script>
+  try {
+    var savedTheme = localStorage.getItem('tesla-site-theme');
+    if (savedTheme) { document.documentElement.setAttribute('data-theme', savedTheme); }
+  } catch (e) {}
+</script>
 
 <div class="nav">
   <div class="nav-inner">
     <a class="wordmark" href="#top">選配百科</a>
-    <a class="back-link" href="index.html">← 回配件指南</a>
+    <div class="site-nav">
+      <a href="index.html" class="site-nav-link">配件指南</a>
+      <a href="encyclopedia.html" class="site-nav-link active">選配百科</a>
+      <a href="simulator.html" class="site-nav-link">🚀 模擬器</a>
+    </div>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="切換深色/淺色模式">🌙</button>
   </div>
 </div>
 
@@ -342,6 +363,25 @@
     <p>本頁彙整自各配件經銷商官網選購說明、專業包膜/隔熱紙店家的知識文章與電動車充電媒體報導，聚焦通用選購原則，非特定品牌代言。品牌與價格比較請見配件指南主頁。</p>
   </footer>
 </main>
+
+<script>
+  (function () {
+    var THEME_KEY = 'tesla-site-theme';
+    var toggle = document.getElementById('themeToggle');
+    function applyIcon() {
+      var cur = document.documentElement.getAttribute('data-theme') || 'light';
+      toggle.textContent = cur === 'dark' ? '☀️' : '🌙';
+    }
+    applyIcon();
+    toggle.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') || 'light';
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      applyIcon();
+    });
+  })();
+</script>
 
 </body>
 </html>

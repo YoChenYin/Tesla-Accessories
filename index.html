@@ -76,7 +76,7 @@
   }
   .nav-inner {
     max-width: 1080px; margin: 0 auto; padding: 14px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    display: flex; flex-direction: column; gap: 10px;
   }
   .wordmark {
     font-family: var(--font-display); font-weight: 800; font-size: 15px;
@@ -90,6 +90,18 @@
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-links a { text-decoration: none; color: var(--text-secondary); white-space: nowrap; }
   .nav-links a:hover { color: var(--accent); }
+
+  .nav-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .site-nav { display: flex; gap: 3px; background: var(--badge-neutral-bg); border-radius: 999px; padding: 3px; flex: none; }
+  .site-nav-link { font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; text-decoration: none; color: var(--text-secondary); white-space: nowrap; }
+  .site-nav-link.active { background: var(--text); color: var(--bg); }
+  :root[data-theme="dark"] .site-nav-link.active { background: var(--accent); color: var(--accent-contrast); }
+  .theme-toggle {
+    flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--bg-elevated); color: var(--text); cursor: pointer; font-size: 15px;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .theme-toggle:hover { border-color: var(--accent); }
 
   /* ---- Hero ---- */
   .hero { padding: 72px 0 40px; }
@@ -250,11 +262,24 @@
 </head>
 <body>
 
+<script>
+  try {
+    var savedTheme = localStorage.getItem('tesla-site-theme');
+    if (savedTheme) { document.documentElement.setAttribute('data-theme', savedTheme); }
+  } catch (e) {}
+</script>
 
 <div class="nav">
   <div class="nav-inner">
-    <a class="wordmark" href="#top">配件指南</a>
-    <a href="simulator.html" style="flex:none; font-size:12.5px; font-weight:700; padding:7px 14px; border-radius:999px; background:var(--accent); color:var(--accent-contrast); text-decoration:none; white-space:nowrap; margin-right:12px;">🚀 交車模擬器</a>
+    <div class="nav-top">
+      <a class="wordmark" href="#top">配件指南</a>
+      <div class="site-nav">
+        <a href="index.html" class="site-nav-link active">配件指南</a>
+        <a href="encyclopedia.html" class="site-nav-link">選配百科</a>
+        <a href="simulator.html" class="site-nav-link">🚀 模擬器</a>
+      </div>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="切換深色/淺色模式">🌙</button>
+    </div>
     <nav class="nav-links" id="navLinks">
       <a href="#tint">隔熱紙</a>
       <a href="#ppf">包膜/PPF</a>
@@ -1548,6 +1573,22 @@
 </main>
 
 <script>
+  (function () {
+    var THEME_KEY = 'tesla-site-theme';
+    var toggle = document.getElementById('themeToggle');
+    function applyIcon() {
+      var cur = document.documentElement.getAttribute('data-theme') || 'light';
+      toggle.textContent = cur === 'dark' ? '☀️' : '🌙';
+    }
+    applyIcon();
+    toggle.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') || 'light';
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      applyIcon();
+    });
+  })();
   (function () {
     document.querySelectorAll('a[href^="#"]').forEach(function (link) {
       link.addEventListener('click', function (e) {

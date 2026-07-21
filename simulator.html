@@ -37,6 +37,9 @@
   .wordmark span { color: var(--accent); }
   .back-link { font-size: 13px; font-weight: 600; color: var(--text-secondary); text-decoration: none; white-space: nowrap; }
   .back-link:hover { color: var(--accent); }
+  .site-nav { display: flex; gap: 3px; background: var(--bg-elevated); border-radius: 999px; padding: 3px; flex: none; }
+  .site-nav-link { font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; text-decoration: none; color: var(--text-secondary); white-space: nowrap; }
+  .site-nav-link.active { background: var(--accent); color: #fff; }
 
   .hero { padding: 40px 0 24px; }
   .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 12px; }
@@ -152,7 +155,11 @@
 <div class="nav">
   <div class="nav-inner">
     <a class="wordmark" href="#top">TESLA <span>模擬器</span></a>
-    <a class="back-link" href="index.html">← 回配件指南</a>
+    <div class="site-nav">
+      <a href="index.html" class="site-nav-link">配件指南</a>
+      <a href="encyclopedia.html" class="site-nav-link">選配百科</a>
+      <a href="simulator.html" class="site-nav-link active">🚀 模擬器</a>
+    </div>
   </div>
 </div>
 
