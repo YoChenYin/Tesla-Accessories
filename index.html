@@ -213,6 +213,17 @@
   .consensus li { padding-left: 18px; position: relative; font-size: 14px; color: var(--text-secondary); }
   .consensus li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
 
+  .reviews-collapse { margin: 0 0 22px; border: 1px solid var(--border); border-radius: 4px; }
+  .reviews-collapse summary {
+    cursor: pointer; padding: 12px 16px; font-family: var(--font-mono); font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: var(--text-secondary);
+    list-style: none; display: flex; align-items: center; justify-content: space-between;
+  }
+  .reviews-collapse summary::-webkit-details-marker { display: none; }
+  .reviews-collapse summary::after { content: "＋"; color: var(--accent); font-family: var(--font-body); font-size: 15px; }
+  .reviews-collapse[open] summary::after { content: "－"; }
+  .reviews-collapse .reviews-body { padding: 4px 16px 4px; }
+  .reviews-collapse .reviews-body > ul, .reviews-collapse .reviews-body > ol { margin-top: 8px; }
   .owner-quotes { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 12px; }
   .owner-quotes li { padding: 13px 16px; border-left: 3px solid var(--accent); background: var(--badge-neutral-bg); border-radius: 0 3px 3px 0; }
   .owner-quotes li b { display: block; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 5px; font-weight: 700; }
@@ -317,12 +328,17 @@
     </table>
     </div>
 
-    <ul class="owner-quotes">
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
       <li><b>Mobile01・3M 奢華系列內反光</b><span>有車主分享前擋貼 3M「奢華70」、側窗「奢華40」後，白天大太陽底下會出現一大片淡藍白色霧狀反光、視線受影響，但晚上開車完全正常；另一位改貼 MA70 的車主第一天也遇到類似白霧，猜測與紅外線吸收材質在強光角度下的表現有關，低角度陽光則可接受。</span></li>
       <li><b>Mobile01・3M 尊絕深套裝</b><span>選擇 3M 特斯拉專用套裝「尊絕深」系列（NT$19,999）的車主認為 CP 值高，前擋透光度 40%、夜間行車無虞，隱私性極佳，明確表示「非常推薦」。</span></li>
       <li><b>CJay Tech 開箱・舒熱佳 VX vs LX 選色</b><span>車主原本用過 LX 系列並肯定「隔熱效果真的不錯」，但這次改車全車選擇 VX50（前擋）＋VX40（前側窗）＋VX30（後擋），理由是 LX 系列色調偏綠、VX 系列黑色更一致；同時提醒金屬膜施工後需數週才會完全定型不起泡。</span></li>
       <li><b>Mobile01・店家心得推薦串</b><span>有車主分享林口某店只要施工隔熱紙就會加送天窗遮陽簾；也有人提醒如果貼後有氣泡、色偏等施工問題，回原店重貼通常不用再收費，建議認明長期經營、有實體店面的施工商。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>兩車窗與天窗玻璃尺寸不同，多數品牌依車型分別提供專用套裝，下單需註明車型與年式（是否煥新版）。</span></div></div>
 
@@ -405,13 +421,18 @@
     </table>
     </div>
 
-    <ul class="owner-quotes">
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
       <li><b>Mobile01・為什麼特斯拉車主都要包膜</b><span>討論串指出特斯拉採環保水性烤漆，質地偏軟偏薄，抵抗外力衝擊的能力較低；加上車頭沒有傳統水箱罩、迎風面積大，國道上前車捲起的碎石會以近乎垂直角度直接衝擊烤漆，這是車主普遍選擇包膜的實際理由，而非單純愛車心態。</span></li>
       <li><b>Mobile01・靜電防護的意外好處</b><span>多位車友觀察到，貼了犀牛皮的車身部位被靜電電到的機率明顯下降，是包膜廣告較少強調、但車主之間口耳相傳的附帶效果。</span></li>
       <li><b>Mobile01・黃化與保養提醒</b><span>車主提醒犀牛皮長期使用「均會發生黃化」屬正常現象，建議每三個月做一次膜面保養以維持透亮度，並非貼了就一勞永逸。</span></li>
       <li><b>Mobile01・報價落差原因</b><span>同一支消光犀牛皮品牌，不同店家報價可以從 7 萬到 12 萬不等，車主分析差距主要來自施工工序（電腦裁切 precut vs 手工包覆）、前置去污/整平作業品質與師傅經驗，並非品牌本身定價不同。</span></li>
       <li><b>淘寶自貼膜料的現實提醒</b><span>淘寶上有不少便宜的犀牛皮膜捲/DIY套件，材質本身不一定差，但包膜最吃工序與師傅手藝，自己 DIY 或找不熟悉 Tesla 車型的店家施工，容易在保桿弧面、感測器周圍出現氣泡或收邊不齊，最後仍需要找專業店家重貼，反而更貴。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>車體鈑件形狀完全不同，需用各自車型專屬電腦裁切版型，無法共用素材；兩車皆有感測鏡頭區域需避開。</span></div></div>
 
@@ -475,11 +496,16 @@
     </table>
     </div>
 
-    <ul class="consensus">
-      <li>新手必買清單常見前幾名，原廠地毯太薄，下雨天/載寵物容易弄髒</li>
-      <li>水沖即可清洗、邊緣高防潑濺，尤其推薦南部多雨地區或有小孩寵物的車主</li>
-      <li>務必選「專車專用」款式，卡榫不合可能造成暴衝時腳踏墊移位</li>
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
+      <li><b>Mobile01・用一年多的真實心聲</b><span>有車主專門發文回應「3D卡固容易髒」的說法，分享自己使用一年多的實際情況：密合度與包覆性明顯針對 Model Y 車型開模設計，邊角幾乎貼滿；底部類似魔鬼氈材質能牢牢抓住地板，不易滑動；水沖、抹布擦一擦就乾淨，不太殘留異味。SGS 無毒認證也是車友提到的選購依據。</span></li>
+      <li><b>Mobile01・長期使用的具體缺點</b><span>同樣是一年多的使用心得，車主也誠實提到兩個缺點：踏墊卡榫「卡太緊，反而不好拆下來清洗」；駕駛座那一區因為每天腳跟摩擦，老化速度比其他位置快，甚至有車主分享自己的駕駛座油門處已經磨破。</span></li>
+      <li><b>PTT car板・值不值得買的討論</b><span>原 po 詢問「3D卡固踏墊值不值得買」，討論中車友普遍認同對比原廠地毯是明顯升級，尤其是有小孩或寵物、常需要大力清洗的家庭；但也有人提醒淘寶同類產品與 3D 卡固包覆性差異很大，價格差距主要反映在版型精準度上。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>底盤與中央通道設計不同，腳踏墊無法共用；同車型內還要依年式與驅動版本（單馬達 vs 雙馬達）細分款式，下單前務必核對適用說明。</span></div></div>
 
@@ -539,11 +565,16 @@
     </table>
     </div>
 
-    <ul class="consensus">
-      <li>普遍認為便宜、安裝簡單、能有效防止螢幕刮傷</li>
-      <li>部分玻璃貼被反映有輕微反光，偏好霧面/防眩版本的人較多</li>
-      <li>氣泡、邊緣不齊是常見安裝失敗點，建議選附貼膜神器的產品組</li>
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
+      <li><b>Mobile01・氣泡處理心得</b><span>車友分享貼膜出現氣泡時的處理方式：大氣泡可用乾拭布慢慢往邊緣推掉；如果還有殘留小氣泡，從最近的角落輕輕掀起保護貼、重新吸附即可，不用整片撕掉重貼。</span></li>
+      <li><b>YouTube開箱・抗藍光/亮度討論</b><span>有車主提到 Tesla 中控螢幕偏亮，因此對抗藍光或霧面防眩款保護貼的需求較高，尤其晚上長時間導航會覺得刺眼。</span></li>
+      <li><b>資料蒐集誠實說明</b><span>相較其他配件，螢幕保護貼的具體車主心得（例如特定品牌用了多久、耐用度差異）在公開論壇上討論度較低，多數是安裝技巧分享而非長期使用評測，這點如實反映。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異（注意）</b><span>Model Y 煥新版已升級為 16 吋 QHD 螢幕，Model 3 煥新版目前仍為 15.4 吋，兩者尺寸不同、保護貼不通用，下單前務必確認自己車輛的實際螢幕尺寸。</span></div></div>
 
@@ -604,11 +635,16 @@
     </table>
     </div>
 
-    <ul class="consensus">
-      <li>Mobile01 實測：拆除 18吋 Aero 蓋後電耗約上升 3–4%（風阻增加）</li>
-      <li>拆蓋後務必到車輛選單更新輪圈設定，否則胎壓基準與續航估算會不準</li>
-      <li>副廠輪圈蓋最常見負評是卡扣鬆動掉落，建議選雙重固定（卡扣+背膠）款式</li>
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
+      <li><b>Mobile01・電耗實測</b><span>車主實測拆除 18吋 Aero 蓋後電耗約上升 3–4%（風阻增加所致），拆蓋後務必到車輛選單更新輪圈設定，否則胎壓基準與續航估算會不準。</span></li>
+      <li><b>Tesla 官方安裝說明</b><span>官方 DIY 教學特別提醒安裝 Aero 輪圈蓋時要用雙手用力按住輪蓋中央固定，再逐步向外按壓、確實壓下每一根輻條外圍，才算牢靠固定——這也側面說明為什麼安裝不確實的副廠蓋容易在行駛中鬆脫掉落。</span></li>
+      <li><b>資料蒐集誠實說明</b><span>公開論壇上針對副廠 ABS 輪圈蓋「掉落」的具體個案討論不算多，車主討論輪圈蓋時多半集中在外觀與電耗取捨，掉落問題更多是社群間的一般提醒而非大量具名案例，如實反映。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>PCD/中心孔/螺絲規格相同，但 Aero 蓋造型與尺寸依各車型原廠輪圈設計不同（Model 3 常見 18吋、Model Y 常見 19吋），蓋子無法直接共用。</span></div></div>
 
@@ -654,11 +690,16 @@
     <p class="loc-line">📍 安裝位置：車尾車標、輪圈內側卡鉗</p>
     <p class="verdict">純視覺效果，無實際煞車性能提升，社群討論熱度遠低於前五項，選購多憑個人審美。</p>
 
-    <ul class="consensus">
-      <li>卡鉗蓋：鋁合金材質、螺絲鎖固免傷卡鉗，純外觀升級</li>
-      <li>車標/輪圈中心蓋改色：壓克力或金屬材質換色小物</li>
-      <li>Tesla App「Paint Shop」可先數位模擬改色效果，再決定是否實際包膜</li>
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
+      <li><b>Mobile01・換車標會影響驗車嗎</b><span>有車主具體詢問「換車標驗車會影響嗎」，這是改外觀件時車友實際會擔心的問題之一；討論中普遍認為單純車標/卡鉗蓋這類不影響車輛原有結構或辨識資訊的外觀件，一般驗車不會有問題，但建議避免遮擋原廠車身辨識號碼或影響感測器視線的貼法。</span></li>
+      <li><b>teslano1.com・數位改色工具</b><span>車友社群提到可以先用 Jowua「Wrap Studio」或 Tesla App 同步的改色模擬工具，先數位預覽車身/車標配色效果，確定喜歡再決定要不要實際貼膜或換蓋，省去反覆嘗試實體材料的成本。</span></li>
+      <li><b>資料蒐集誠實說明</b><span>這個類別純屬外觀選配，社群討論熱度遠低於其他配件，具體「用了多久、耐用度如何」的心得目前查到的不多，如實反映。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="buy-row">
       <div class="price-tag">NT$300 – 2,000 <span>依配件種類</span></div>
@@ -717,13 +758,18 @@
     </table>
     </div>
 
-    <ul class="owner-quotes">
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
       <li><b>PTT car板・銀布遮陽簾串</b><span>原 po 形容夏天玻璃車頂「身體是冷的、頭卻是熱的，感覺很奇妙」，因而推薦第三代拉簾式遮陽簾（布料混鋁材質，蝦皮約 6,000 多元含運）；回文則有人反駁指出舊款「銀布」不到 1,000 元就有效，「天窗再貴的隔熱紙都贏不了一千塊銀布」，形成低價銀布派與新款拉簾派的價格效能之爭。</span></li>
       <li><b>DDCAR開箱・Jowua 拉簾式</b><span>Jowua 遮陽簾價格約原廠一半，記憶合金骨架可摺成蝴蝶形收納、附專用收納袋，安裝僅約 30 秒，裝上後「立即感受到降溫效果」且不影響採光；與原廠黑色遮陽簾相比，銀色鍍膜「網孔較小、隔熱效果較佳，但可視度略有犧牲」。</span></li>
       <li><b>SPACE T LAB 實測報告</b><span>針對 Model 3/Y 手動與電動遮陽簾做地面測試評分：Model Y 電動版評分滿分 5、購買意願 4.3；手動版評分雖高但購買意願因價格而略降。多位測試者提出具體疑慮：「擔心側邊安全氣囊作動是否會受硬式卡榫遮陽簾影響」，長期使用後「Z 字型卡榫容易變形」，拆裝時也曾出現「卡扣膠條連同背膠一起脫落、車頂殘留膠痕」的案例。</span></li>
       <li><b>資料性質提醒</b><span>部分產品開箱心得（DDCAR、SPACE T LAB）屬廠商合作或自家測試性質，用詞偏正面；PTT 車友討論則較中立，呈現真實的價格/效能拉鋸。</span></li>
       <li><b>淘寶集運選項</b><span>淘寶上同款拉簾式/銀布遮陽簾價格通常比蝦皮轉賣款再便宜三到五成，但需透過集運、等待時間較長，且尺寸多半是大陸車型的通用款，套上台灣版 Model 3/Y 天窗邊緣密合度可能略有落差，建議先查賣場是否有「台灣版」「Highland/Juniper專用」字樣再下單。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>兩車天窗尺寸與車窗形狀不同，產品不通用；煥新版車頂線條也與舊款不同，選購時務必指定 Highland（2024+）或 Juniper（2025+）專用版本。</span></div></div>
 
@@ -785,12 +831,17 @@
     </table>
     </div>
 
-    <ul class="owner-quotes">
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
       <li><b>Mobile01・原廠充電板發熱</b><span>車主反映搭配特定手機時「手機會發燙、充電速度變慢」，實測手機殼溫度可達約 40°C；原因包含充電板對位不準、線圈沒對齊發熱增加，換用較低電流輸出的充電頭後溫度明顯下降。海外 Tesla Motors Club 論壇也有專門討論「Wireless charging in M3 makes phone very hot」的串，顯示是普遍設計限制而非個案。</span></li>
       <li><b>CJay Tech 開箱・Jowua 製冷車架</b><span>作者實際使用 Jowua 無線充電板（支援 15W EPP 快充、具異物偵測與雙向通訊降低干擾）後認為比原廠面板「充電更穩、發熱感受較低」；定價約 NT$2,890。此類副廠散熱強化款式，正是針對前述發熱痛點而生的市場回應。</span></li>
       <li><b>資料性質提醒</b><span>Jowua 相關開箱多為廠商合作內容，語氣偏正面，建議與 Mobile01/Tesla Motors Club 等中立車主討論串並列參考，不宜完全等同中立評測。</span></li>
       <li><b>淘寶绿聯 UGREEN 系列</b><span>绿聯（UGREEN）在淘寶推出多款 Tesla Model 3/Y 專用磁吸無線充電板，作為國際 3C 品牌，品牌信賴度比一般無名雜牌高，但仍建議認明 Qi/Qi2 認證與是否有散熱設計，同一品牌不同代工款規格可能不同。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>中控台造型不同，充電板固定座與走線孔位需依車型分開選購；Highland 與 Juniper 改版後也與各自舊款不通用。</span></div></div>
 
@@ -851,12 +902,17 @@
     </table>
     </div>
 
-    <ul class="owner-quotes">
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
       <li><b>DDCAR／芸芸電車日記・Jowua 中控收納組</b><span>車主形容收納盒「精準卡在中控兩側邊緣，穩固服貼，還能前後滑動」，上層食品級矽膠可拆下水洗；並比較舊款設計「之前的杯架中間有個卡榫卡住，比較不穩固，久了會卡髒污，清潔不易」，換成整體杯型設計後「髒了直接拿起來沖水」，實用性明顯提升。</span></li>
       <li><b>相容性踩雷提醒</b><span>本類別是踩雷率最高的一類：多款熱銷品明確標註「不適合 Juniper（2025+）」或「不相容 2024 Model 3 Highland」，業界估計約僅 35% 舊款 Model Y 配件能沿用至 Juniper，購買前務必核對年式版本。</span></li>
       <li><b>耐用度提醒</b><span>部分使用者反映早期卡扣式基座「久了會鬆動」，磁吸式基座普遍被認為比卡扣式更穩固耐用。</span></li>
       <li><b>淘寶集運選項</b><span>淘寶上中控收納盒/杯架款式選擇最多、價格也最便宜，但正是這個類別「不適合煥新版」踩雷案例最集中的地方——賣場常用大陸車型年式標示，台灣買家很容易誤判，下單前務必找有明確標示「Highland 2024+」或「Juniper 2025+」字樣的賣場。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>兩車中控台造型不共用，需分開選購；各自煥新版（Highland／Juniper）中控結構也改版，與舊款不通用，購買前務必核對年式。</span></div></div>
 
@@ -911,12 +967,17 @@
       <li style="padding-left:2px;">安裝完成後透過 Tesla App 連接家用 WiFi 完成註冊綁定</li>
     </ol>
 
-    <ul class="owner-quotes">
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
       <li><b>Mobile01・家充安裝費用分享串</b><span>車主分享的安裝報價區間從 NT$7,875 到 NT$64,045 不等，差異主要來自配線長度與是否需要鑽牆打洞；有透天車主分享完整流程：向台電申請 50A 專用電表→裝設電表箱與配線→鑽牆孔（約 5cm 直徑、深 20cm）→配置開關箱與 50A 無熔絲開關→最後安裝原廠壁掛座。原廠保固交車起 48 個月，透過 Tesla 認證安裝顧問施工另享 24 個月安裝保固。</span></li>
       <li><b>跳電實際案例</b><span>有車主分享「在外面公有停車場用 32A 充電，不用幾分鐘就跳電，後來把電流調降到 24A 就不會跳電」，提醒原因通常是既有迴路容量不足而非壁充故障，社區大樓加裝前務必先確認迴路餘裕。</span></li>
       <li><b>PTT・旅充 vs 壁充的取捨</b><span>多位車主認為若車位允許插座且無跳電疑慮，日常僅需 7–10 小時可充飽，旅充攜帶方便、故障可直接寄修不用動土木；壁充則適合固定車位長期使用，但需承擔鑽牆、社區溝通與較高的一次性安裝成本。</span></li>
       <li><b>資料缺口誠實說明</b><span>目前公開繁中論壇上針對副廠壁掛充電座與原廠的直接比較心得非常稀少，多數台灣車主討論仍集中在「原廠壁充 vs 隨車旅充」，而非原廠與副廠壁充的比較，此處如實反映此資料空缺。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>無差異，Wall Connector 與家充申請流程適用所有 Tesla 車型。</span></div></div>
 
@@ -977,11 +1038,16 @@
     </table>
     </div>
 
-    <ul class="owner-quotes">
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
       <li><b>Mobile01・三星隨身碟開箱</b><span>有車主發現「特斯拉官方隨身碟其實與 Samsung BAR Plus USB 3.1 是同款」，但售價只要一半，不少車主因此轉買 Samsung BAR Plus 取代原廠款；也有車主進一步升級 Samsung T7 Shield 1TB 行動 SSD，理由是「128GB 容量對哨兵模式錄影來說偏小，很快就會被洗掉舊片段」，換大容量後保存時間明顯拉長、讀寫更穩定不易掉幀。</span></li>
       <li><b>DDCAR・近期集體故障案例</b><span>多位車主「不約而同」發現隨身碟忽然無法讀取，不只隨身碟，連 SSD、SD 卡都出現同樣狀況，畫面上行車記錄器圖示會「突然顯示一個 X」，錄影與哨兵模式都無法寫入；Tesla 官方後來承認是軟體問題，當下唯一解法是重新啟動觸控螢幕，並表示會釋出 OTA 修復——這是近期規模較大、跨多位車主反映的真實故障事件。</span></li>
       <li><b>常見踩雷提醒</b><span>便宜雜牌隨身碟常「標示速度灌水」，實際持續寫入速度達不到 4MB/s 門檻，導致多鏡頭同時錄影時掉幀或寫入錯誤，社群一致提醒不要買太便宜的隨身碟。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>儲存裝置需求規格相同，無差異；行車記錄器走線位置依車型略有不同，建議請安裝店依車型施工。</span></div></div>
 
@@ -1041,11 +1107,16 @@
     </table>
     </div>
 
-    <ul class="owner-quotes">
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
       <li><b>PTT car板・車用手機架苦惱許久</b><span>原 po 是先前手機架多次掉落的受害者，回文中多位網友表示磁吸式「從沒掉過」、「很穩」，並建議「用 MagSafe 就不會想再用夾的」；另一篇〈車用手機架真的有穩的嗎〉原 po 抱怨蝦皮評價「多為洗評」，回文推薦百元價位的 Sumitap 磁吸架「穩到不行」，以及 Ram Mount、Proclip、Quad Lock、Peak Design 等中高端選項，核心結論是「價格大致決定穩定度」，但也有例外。</span></li>
       <li><b>出風口夾式的具體失敗案例</b><span>同兩篇 PTT 討論皆提到出風口夾式「垂頭」下垂的問題，有網友分享「朋友的車裝了斷葉片」的具體案例；Mobile01〈手機支架夾出風口，葉片容易斷?〉主題也印證這是普遍疑慮，Tesla 直立式出風口同樣受影響。</span></li>
       <li><b>吸盤式的日曬失效</b><span>兩篇 PTT 討論一致認為吸盤式便宜（約百元），但「曝曬後粘性下降，容易脫落或倒塌」，Dcard 上也有車主反映「夏天停在戶外吸盤整個融化脫落」的案例，長期日曬是主要失效原因。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>多數品牌依車型分開設計款式，中控/螢幕位置與出風口形狀略有差異；Juniper（2025+）中控台改版後舊款支架不一定相容。</span></div></div>
 
@@ -1103,11 +1174,16 @@
     </table>
     </div>
 
-    <ul class="owner-quotes">
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
       <li><b>綜合車主心得・分隔收納實用性</b><span>有車主分享用防潑水橡膠材質收納盒收納「洗車用品、雨傘、跑鞋」，優點是「不怕水，髒了整個拿起來沖水」，解決原廠後廂沒有分隔、雜物滾動的問題；分隔式設計防止購物袋傾倒滑動，是討論度最高的實用功能。</span></li>
       <li><b>CJay Tech 開箱・原廠款</b><span>開箱心得指出原廠儲物盒尺寸服貼、做工細緻，但價格明顯高於副廠同類產品，多數車主會在「服貼精緻度」與「性價比」間取捨。</span></li>
       <li><b>Model Y 隱密性痛點</b><span>車主反映 Model Y 後廂沒有原廠遮物簾/捲簾，隱密性與隔音是常見缺點，這也是後廂收納盒/隔簾類配件熱銷的背景原因之一。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>Model 3 行李廂較淺較規則，Model Y 掀背式空間大、形狀不同，收納盒/地墊組完全不通用；Model Y 舊款與煥新版 Juniper 行李廂內部形狀也有差異，不共用版型。</span></div></div>
 
@@ -1169,9 +1245,14 @@
     </table>
     </div>
 
-    <ul class="owner-quotes">
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
       <li><b>特斯拉一號・3W 免打孔擋泥板實測</b><span>車主原本覺得擋泥板「多此一舉」，直到某次雨天親身經歷側裙被泥水噴得又髒又臭，才體會到擋泥板的實用性，形容裝上 3W 免打孔擋泥板後是「雨天給我正義的鐵拳」——不只是裝飾，是真的有用，能避免每次下雨就得重洗側裙。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>兩車輪拱形狀不同，擋泥板無法共用；Highland／Juniper 煥新版輪拱造型改版，與各自舊款也不通用，選購時務必核對年式。</span></div></div>
 
@@ -1230,10 +1311,15 @@
     </table>
     </div>
 
-    <ul class="owner-quotes">
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
       <li><b>懂车帝・防蟲網必要性討論</b><span>有車主指出雖然原廠保養手冊沒特別要求安裝，但實際跑山路後發現冷排卡了不少蟲屍與植物碎屑，認為值得裝；也有車主的選擇很務實：「像常停樹下、常跑山區、車上常見蟲屍的人就覺得值得；平常多在市區、洗車又勤的人就覺得麻煩」。</span></li>
       <li><b>特斯拉一號・粗網細網取捨</b><span>車友常說最穩的做法是保留粗網、拿掉細網，因為粗網主要負責擋大顆雜物，細網才是比較容易影響進風的部分；文章也提醒真正的問題不是施工，而是後續你願不願意定期回廠清理，畢竟累積的蟲屍與棉絮不是用眼睛看就能判斷。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>前保桿進氣口造型依煥新版不同，需選對應年式版型；Model 3 與 Model Y 開孔形狀也不同，無法共用。</span></div></div>
 
@@ -1290,9 +1376,14 @@
     </table>
     </div>
 
-    <ul class="owner-quotes">
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
       <li><b>資料蒐集誠實說明</b><span>搜尋公開論壇後發現，這個品類目前沒有查到明確、獨立的「冷氣保護罩」熱銷商品或車主實測心得；台灣特斯拉官方有推出全車系冷氣系統保養方案（含蒸發器清潔），車主 Facebook 社團也有討論冷氣異味/壓縮機噪音的保養案例，但都不是「保護罩」這種一次性配件。如果你買到或看過具體的「冷氣保護罩」商品，歡迎透過下方留言分享連結，我們會更新這個段落。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="buy-row">
       <div class="price-tag">NT$500 – 1,000 <span>冷氣濾網兩件組（保養方案價格依店家報價）</span></div>
@@ -1347,9 +1438,14 @@
     </table>
     </div>
 
-    <ul class="owner-quotes">
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
       <li><b>資料蒐集誠實說明</b><span>這個品類目前公開論壇上的具體車主使用心得不多，多數資訊來自官方商店與淘寶賣場的產品說明，尚未蒐集到大量長期使用回饋。如果你有實際安裝經驗（例如副廠款的照明持久度、防水性），歡迎透過下方留言分享，我們會更新這個段落。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>兩車車門下緣造型不同，踏板無法共用；煥新版車身腰線也可能略有差異，選購時需核對車型與年式。</span></div></div>
 
@@ -1406,10 +1502,15 @@
     </table>
     </div>
 
-    <ul class="owner-quotes">
+    <details class="reviews-collapse">
+      <summary>💬 車主真實評價（點開看更多）</summary>
+      <div class="reviews-body">
+      <ul class="owner-quotes">
       <li><b>YouTube Shorts・高雄車主分享</b><span>有車主分享自己選購杯架限位器的心得，強調「防搖晃、好清洗、TPE環保材質」是主要考量，而非造型好不好看。</span></li>
       <li><b>相容性提醒</b><span>部分跨境款式（如熊貓造型杯架）明確標示「不適合 2024 Model 3 Highland」，顯示這個看似不起眼的小配件，也存在世代不相容問題，下單前一樣要核對年式。</span></li>
     </ul>
+      </div>
+    </details>
 
     <div class="model-diff"><div class="model-diff-body"><b>Model 3 / Model Y 差異</b><span>中控杯架深度與位置依煥新版設計可能不同，選購前需核對車型與年式。</span></div></div>
 
