@@ -147,6 +147,8 @@
   }
   .btn-primary { background: var(--accent); color: #fff; border: none; }
   .btn-secondary { background: var(--bg-elevated); color: var(--text); border: 1px solid var(--border); }
+
+  .inline-icon { width: 14px; height: 14px; vertical-align: -2px; display: inline-block; flex: none; }
 </style>
 </head>
 <body>
@@ -158,7 +160,7 @@
     <div class="site-nav">
       <a href="index.html" class="site-nav-link">配件指南</a>
       <a href="encyclopedia.html" class="site-nav-link">選配百科</a>
-      <a href="simulator.html" class="site-nav-link active">🚀 模擬器</a>
+      <a href="simulator.html" class="site-nav-link active"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/><path d="M9 5.5 9.6 7.3M15 5.5 14.4 7.3"/></svg> 模擬器</a>
     </div>
   </div>
 </div>
@@ -212,7 +214,7 @@
         </div>
         <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
         <div class="budget-row"><span>預估總預算</span><span class="amount" id="budgetTotal">NT$ 0</span></div>
-        <button class="share-btn" id="shareBtn">🚀 產生我的分享卡</button>
+        <button class="share-btn" id="shareBtn"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/><path d="M9 5.5 9.6 7.3M15 5.5 14.4 7.3"/></svg> 產生我的分享卡</button>
         <p class="share-hint">會畫成一張圖，下載後手動傳到 Line／Mobile01（目前沒有後端，不會自動產生預覽連結）</p>
       </div>
     </section>
@@ -394,8 +396,8 @@
           '</div>' +
           '<div class="brand-pills">' + brandPills + '</div>' +
           '<div class="item-links">' +
-            '<a class="item-link" href="' + GUIDE_URL + '#' + item.id + '" target="_blank" rel="noopener">🔍 品牌比較</a>' +
-            '<a class="item-link" href="' + ENCYCLOPEDIA_URL + '#' + item.id + '" target="_blank" rel="noopener">📖 選配指南</a>' +
+            '<a class="item-link" href="' + GUIDE_URL + '#' + item.id + '" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg> 品牌比較</a>' +
+            '<a class="item-link" href="' + ENCYCLOPEDIA_URL + '#' + item.id + '" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南</a>' +
           '</div>' +
         '</div>' +
         '<div class="item-price"><div class="amount">NT$' + item.price.toLocaleString() + '</div><div class="label">估算中位數</div></div>';

@@ -174,7 +174,7 @@
   .submitted-list li { padding: 11px 13px; background: var(--badge-neutral-bg); border-radius: 3px; font-size: 13.5px; }
   .submitted-list .s-meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); display: flex; gap: 8px; margin-bottom: 5px; align-items: center; }
   .s-tag { font-weight: 700; padding: 1px 7px; border-radius: 999px; font-size: 10px; }
-  .s-tag.pos { background: #1a7f37; color: #fff; }
+  .s-tag.pos { background: var(--text); color: var(--bg); }
   .s-tag.neg { background: var(--accent); color: var(--accent-contrast); }
   .submitted-empty { font-size: 13px; color: var(--text-secondary); margin: 14px 0; font-style: italic; }
 
@@ -184,7 +184,7 @@
     flex: 1; padding: 9px; border-radius: 3px; border: 1px solid var(--border); background: var(--bg);
     color: var(--text-secondary); font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer;
   }
-  .seg-btn.active[data-sentiment="positive"] { background: #1a7f37; color: #fff; border-color: #1a7f37; }
+  .seg-btn.active[data-sentiment="positive"] { background: var(--text); color: var(--bg); border-color: var(--text); }
   .seg-btn.active[data-sentiment="negative"] { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
   .fb-name, .fb-text {
     width: 100%; padding: 10px 12px; border-radius: 3px; border: 1px solid var(--border);
@@ -273,6 +273,8 @@
   footer { border-top: 1px solid var(--border); padding: 40px 0 60px; }
   footer p { font-size: 12.5px; color: var(--text-secondary); max-width: 70ch; }
   footer .disclaimer { font-family: var(--font-mono); font-size: 11.5px; }
+
+  .inline-icon { width: 14px; height: 14px; vertical-align: -2px; display: inline-block; flex: none; }
 </style>
 </head>
 <body>
@@ -291,9 +293,9 @@
       <div class="site-nav">
         <a href="index.html" class="site-nav-link active">配件指南</a>
         <a href="encyclopedia.html" class="site-nav-link">選配百科</a>
-        <a href="simulator.html" class="site-nav-link">🚀 模擬器</a>
+        <a href="simulator.html" class="site-nav-link"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/><path d="M9 5.5 9.6 7.3M15 5.5 14.4 7.3"/></svg> 模擬器</a>
       </div>
-      <button id="themeToggle" class="theme-toggle" type="button" aria-label="切換深色/淺色模式">🌙</button>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="切換深色/淺色模式"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5Z"/></svg></button>
     </div>
     <nav class="nav-links" id="navLinks">
       <a href="#tint">隔熱紙</a>
@@ -324,7 +326,7 @@
     <h1>從網友評價，篩出真正值得買的配件</h1>
     <p class="lede">整理 Mobile01、Dcard、PTT、YouTube 開箱與蝦皮/momo 商品頁的實際討論，針對 Model 3 煥新版與 Model Y 煥新版分別標註品牌比較、必買建議、大概價位與購買連結。</p>
     <p class="meta">資料蒐集：2026年7月　·　價格為參考區間，非即時比價，請以賣場現場報價為準</p>
-    <a href="simulator.html" style="display:inline-flex; align-items:center; gap:8px; margin-top:20px; padding:12px 22px; border-radius:999px; background:var(--text); color:var(--bg); font-weight:700; font-size:14px; text-decoration:none;">🚀 試試交車配件模擬器（隔熱紙試算 + 清單預算）</a>
+    <a href="simulator.html" style="display:inline-flex; align-items:center; gap:8px; margin-top:20px; padding:12px 22px; border-radius:999px; background:var(--text); color:var(--bg); font-weight:700; font-size:14px; text-decoration:none;"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/><path d="M9 5.5 9.6 7.3M15 5.5 14.4 7.3"/></svg> 試試交車配件模擬器（隔熱紙試算 + 清單預算）</a>
   </section>
 
   <section class="finder">
@@ -333,7 +335,7 @@
       <button class="chip active" data-tag="全部">全部</button>
       <button class="chip" data-tag="必買">必買</button>
       <button class="chip" data-tag="可選">可選</button>
-      <button class="chip" data-tag="防雷">⚠ 防雷</button>
+      <button class="chip" data-tag="防雷"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L22 20 H2 Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg> 防雷</button>
     </div>
   </section>
 
@@ -349,11 +351,11 @@
       </div>
       <div class="cat-badges">
         <span class="badge buy">必買</span>
-        <span class="badge warn">⚠ 防雷：合規/內反光</span>
+        <span class="badge warn"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L22 20 H2 Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg> 防雷：合規/內反光</span>
       </div>
     </div>
-    <a class="guide-link" href="encyclopedia.html#tint" target="_blank" rel="noopener">📖 選配指南：隔熱紙怎麼選才不踩雷 →</a>
-    <p class="loc-line">📍 安裝位置：前擋風玻璃、左右側車窗、全景天窗</p>
+    <a class="guide-link" href="encyclopedia.html#tint" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：隔熱紙怎麼選才不踩雷 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：前擋風玻璃、左右側車窗、全景天窗</p>
     <p class="verdict"><strong>台灣夏季日照強、全景車頂又是玻璃，隔熱紙對車內溫度、UV 防護與隱私都有明顯效益。</strong>2026 年 2 月起交通部新規上路：前擋可見光透過率須達 70% 以上、前側窗須達 40% 以上（新出廠/新領牌車優先適用），選購時務必確認合規。</p>
 
     <div class="table-scroll">
@@ -369,7 +371,7 @@
     </div>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>Mobile01・3M 奢華系列內反光</b><span>有車主分享前擋貼 3M「奢華70」、側窗「奢華40」後，白天大太陽底下會出現一大片淡藍白色霧狀反光、視線受影響，但晚上開車完全正常；另一位改貼 MA70 的車主第一天也遇到類似白霧，猜測與紅外線吸收材質在強光角度下的表現有關，低角度陽光則可接受。</span></li>
@@ -412,14 +414,14 @@
     </div>
 
     <details class="owner-board" data-category="tint">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -444,11 +446,11 @@
       </div>
       <div class="cat-badges">
         <span class="badge need">選配・看需求</span>
-        <span class="badge warn">⚠ 防雷：報價落差大</span>
+        <span class="badge warn"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L22 20 H2 Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg> 防雷：報價落差大</span>
       </div>
     </div>
-    <a class="guide-link" href="encyclopedia.html#ppf" target="_blank" rel="noopener">📖 選配指南：包膜/PPF 怎麼選才不踩雷 →</a>
-    <p class="loc-line">📍 安裝位置：前保桿、左右前葉子板、引擎蓋、左右後視鏡（入門「前方五件式」）；預算足夠可做全車</p>
+    <a class="guide-link" href="encyclopedia.html#ppf" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：包膜/PPF 怎麼選才不踩雷 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：前保桿、左右前葉子板、引擎蓋、左右後視鏡（入門「前方五件式」）；預算足夠可做全車</p>
     <p class="verdict">Tesla 原廠烤漆偏薄、易留石紋刮痕，尤其白車明顯，因此包膜在車友圈評價正面。<strong>屬高單價非必要項目，是否投資取決於預算與用車習慣。</strong></p>
 
     <div class="table-scroll">
@@ -464,7 +466,7 @@
     </div>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>Mobile01・為什麼特斯拉車主都要包膜</b><span>討論串指出特斯拉採環保水性烤漆，質地偏軟偏薄，抵抗外力衝擊的能力較低；加上車頭沒有傳統水箱罩、迎風面積大，國道上前車捲起的碎石會以近乎垂直角度直接衝擊烤漆，這是車主普遍選擇包膜的實際理由，而非單純愛車心態。</span></li>
@@ -488,14 +490,14 @@
     </div>
 
     <details class="owner-board" data-category="ppf">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -520,11 +522,11 @@
       </div>
       <div class="cat-badges">
         <span class="badge buy">必買</span>
-        <span class="badge warn">⚠ 防雷：車型/年式不合</span>
+        <span class="badge warn"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L22 20 H2 Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg> 防雷：車型/年式不合</span>
       </div>
     </div>
-    <a class="guide-link" href="encyclopedia.html#mats" target="_blank" rel="noopener">📖 選配指南：腳踏墊怎麼選才不踩雷 →</a>
-    <p class="loc-line">📍 安裝位置：前後排車艙地板</p>
+    <a class="guide-link" href="encyclopedia.html#mats" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：腳踏墊怎麼選才不踩雷 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：前後排車艙地板</p>
     <p class="verdict"><strong>原廠地毯在多雨、易有泥沙的環境下極易髒污，TPE 好清洗、防水性佳，是車友公認「入手就該換」的項目。</strong></p>
 
     <div class="table-scroll">
@@ -541,7 +543,7 @@
     </div>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>Mobile01・用一年多的真實心聲</b><span>有車主專門發文回應「3D卡固容易髒」的說法，分享自己使用一年多的實際情況：密合度與包覆性明顯針對 Model Y 車型開模設計，邊角幾乎貼滿；底部類似魔鬼氈材質能牢牢抓住地板，不易滑動；水沖、抹布擦一擦就乾淨，不太殘留異味。SGS 無毒認證也是車友提到的選購依據。</span></li>
@@ -563,14 +565,14 @@
     </div>
 
     <details class="owner-board" data-category="mats">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -595,8 +597,8 @@
       </div>
       <span class="badge optional">選配（低單價順手買）</span>
     </div>
-    <a class="guide-link" href="encyclopedia.html#screen" target="_blank" rel="noopener">📖 選配指南：螢幕保護貼怎麼選才不踩雷 →</a>
-    <p class="loc-line">📍 安裝位置：中控觸控螢幕</p>
+    <a class="guide-link" href="encyclopedia.html#screen" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：螢幕保護貼怎麼選才不踩雷 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：中控觸控螢幕</p>
     <p class="verdict">單價低、安裝簡單，很多車友視為「便宜保險」，是新手清單常見項目之一。</p>
 
     <div class="table-scroll">
@@ -612,7 +614,7 @@
     </div>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>Mobile01・氣泡處理心得</b><span>車友分享貼膜出現氣泡時的處理方式：大氣泡可用乾拭布慢慢往邊緣推掉；如果還有殘留小氣泡，從最近的角落輕輕掀起保護貼、重新吸附即可，不用整片撕掉重貼。</span></li>
@@ -633,14 +635,14 @@
     </div>
 
     <details class="owner-board" data-category="screen">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -665,11 +667,11 @@
       </div>
       <div class="cat-badges">
         <span class="badge need">看個人需求</span>
-        <span class="badge warn">⚠ 防雷：副廠蓋易鬆脫</span>
+        <span class="badge warn"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L22 20 H2 Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg> 防雷：副廠蓋易鬆脫</span>
       </div>
     </div>
-    <a class="guide-link" href="encyclopedia.html#wheels" target="_blank" rel="noopener">📖 選配指南：輪圈蓋怎麼選才不踩雷 →</a>
-    <p class="loc-line">📍 安裝位置：前後輪圈</p>
+    <a class="guide-link" href="encyclopedia.html#wheels" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：輪圈蓋怎麼選才不踩雷 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：前後輪圈</p>
     <p class="verdict">純外觀與風阻/續航的取捨，沒有絕對對錯。兩車 PCD 5×114.3、中心孔 64.1mm、螺絲 M14×1.5 規格相同，理論上鍛造輪圈基礎規格可共用，但 offset 與輪拱空間仍需依車型確認。</p>
 
     <div class="table-scroll">
@@ -684,7 +686,7 @@
     </div>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>Mobile01・電耗實測</b><span>車主實測拆除 18吋 Aero 蓋後電耗約上升 3–4%（風阻增加所致），拆蓋後務必到車輛選單更新輪圈設定，否則胎壓基準與續航估算會不準。</span></li>
@@ -704,14 +706,14 @@
     </div>
 
     <details class="owner-board" data-category="wheels">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -736,12 +738,12 @@
       </div>
       <span class="badge optional">純選配</span>
     </div>
-    <a class="guide-link" href="encyclopedia.html#badges" target="_blank" rel="noopener">📖 選配指南：車標/卡鉗蓋怎麼選 →</a>
-    <p class="loc-line">📍 安裝位置：車尾車標、輪圈內側卡鉗</p>
+    <a class="guide-link" href="encyclopedia.html#badges" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：車標/卡鉗蓋怎麼選 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：車尾車標、輪圈內側卡鉗</p>
     <p class="verdict">純視覺效果，無實際煞車性能提升，社群討論熱度遠低於前五項，選購多憑個人審美。</p>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>Mobile01・換車標會影響驗車嗎</b><span>有車主具體詢問「換車標驗車會影響嗎」，這是改外觀件時車友實際會擔心的問題之一；討論中普遍認為單純車標/卡鉗蓋這類不影響車輛原有結構或辨識資訊的外觀件，一般驗車不會有問題，但建議避免遮擋原廠車身辨識號碼或影響感測器視線的貼法。</span></li>
@@ -759,14 +761,14 @@
     </div>
 
     <details class="owner-board" data-category="badges">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -791,11 +793,11 @@
       </div>
       <div class="cat-badges">
         <span class="badge buy">必買（天窗尤其必買）</span>
-        <span class="badge warn">⚠ 防雷：硬式卡榫疑慮</span>
+        <span class="badge warn"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L22 20 H2 Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg> 防雷：硬式卡榫疑慮</span>
       </div>
     </div>
-    <a class="guide-link" href="encyclopedia.html#sunshade" target="_blank" rel="noopener">📖 選配指南：遮陽簾怎麼選才不踩雷 →</a>
-    <p class="loc-line">📍 安裝位置：前擋、左右側車窗、全景天窗</p>
+    <a class="guide-link" href="encyclopedia.html#sunshade" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：遮陽簾怎麼選才不踩雷 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：前擋、左右側車窗、全景天窗</p>
     <p class="verdict"><strong>全景玻璃車頂面積大，台灣夏季日曬強烈，車主社群幾乎一致認為天窗遮陽簾是「上車第一件事」。</strong>能顯著降低頭頂悶熱感與座艙溫度，是隔熱紙以外最直接的降溫手段。</p>
 
     <div class="table-scroll">
@@ -811,7 +813,7 @@
     </div>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>PTT car板・銀布遮陽簾串</b><span>原 po 形容夏天玻璃車頂「身體是冷的、頭卻是熱的，感覺很奇妙」，因而推薦第三代拉簾式遮陽簾（布料混鋁材質，蝦皮約 6,000 多元含運）；回文則有人反駁指出舊款「銀布」不到 1,000 元就有效，「天窗再貴的隔熱紙都贏不了一千塊銀布」，形成低價銀布派與新款拉簾派的價格效能之爭。</span></li>
@@ -835,14 +837,14 @@
     </div>
 
     <details class="owner-board" data-category="sunshade">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -867,11 +869,11 @@
       </div>
       <div class="cat-badges">
         <span class="badge need">看個人需求</span>
-        <span class="badge warn">⚠ 防雷：雜牌板發燙</span>
+        <span class="badge warn"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L22 20 H2 Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg> 防雷：雜牌板發燙</span>
       </div>
     </div>
-    <a class="guide-link" href="encyclopedia.html#wireless-charge" target="_blank" rel="noopener">📖 選配指南：無線充電板怎麼選才不踩雷 →</a>
-    <p class="loc-line">📍 安裝位置：中控台前方（原廠已內建雙充電板）</p>
+    <a class="guide-link" href="encyclopedia.html#wireless-charge" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：無線充電板怎麼選才不踩雷 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：中控台前方（原廠已內建雙充電板）</p>
     <p class="verdict">Model Y 自上市即標配雙原廠無線充電板，Model 3 煥新版也在中央扶手前方新增雙充電板，<strong>並非「原廠沒有」，而是原廠款功率普通、無主動散熱，手機容易發燙降速</strong>——這才是副廠市場興盛的主因。</p>
 
     <div class="table-scroll">
@@ -886,7 +888,7 @@
     </div>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>Mobile01・原廠充電板發熱</b><span>車主反映搭配特定手機時「手機會發燙、充電速度變慢」，實測手機殼溫度可達約 40°C；原因包含充電板對位不準、線圈沒對齊發熱增加，換用較低電流輸出的充電頭後溫度明顯下降。海外 Tesla Motors Club 論壇也有專門討論「Wireless charging in M3 makes phone very hot」的串，顯示是普遍設計限制而非個案。</span></li>
@@ -908,14 +910,14 @@
     </div>
 
     <details class="owner-board" data-category="wireless-charge">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -940,11 +942,11 @@
       </div>
       <div class="cat-badges">
         <span class="badge buy">必買</span>
-        <span class="badge warn">⚠ 防雷：踩雷率最高</span>
+        <span class="badge warn"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L22 20 H2 Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg> 防雷：踩雷率最高</span>
       </div>
     </div>
-    <a class="guide-link" href="encyclopedia.html#storage" target="_blank" rel="noopener">📖 選配指南：中控收納怎麼選才不踩雷 →</a>
-    <p class="loc-line">📍 安裝位置：中控台下方開放空間、中央扶手</p>
+    <a class="guide-link" href="encyclopedia.html#storage" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：中控收納怎麼選才不踩雷 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：中控台下方開放空間、中央扶手</p>
     <p class="verdict"><strong>原廠中控台下方是大面積開放空間，雜物行車中容易滑動或掉落發出異音，是社群討論度最高的配件類別之一。</strong></p>
 
     <div class="table-scroll">
@@ -959,7 +961,7 @@
     </div>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>DDCAR／芸芸電車日記・Jowua 中控收納組</b><span>車主形容收納盒「精準卡在中控兩側邊緣，穩固服貼，還能前後滑動」，上層食品級矽膠可拆下水洗；並比較舊款設計「之前的杯架中間有個卡榫卡住，比較不穩固，久了會卡髒污，清潔不易」，換成整體杯型設計後「髒了直接拿起來沖水」，實用性明顯提升。</span></li>
@@ -981,14 +983,14 @@
     </div>
 
     <details class="owner-board" data-category="storage">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -1013,8 +1015,8 @@
       </div>
       <span class="badge buy">有固定車位者必裝</span>
     </div>
-    <a class="guide-link" href="encyclopedia.html#home-charger" target="_blank" rel="noopener">📖 選配指南：家用充電怎麼選 →</a>
-    <p class="loc-line">📍 安裝位置：家中車位牆面，接車輛後保桿右側充電孔</p>
+    <a class="guide-link" href="encyclopedia.html#home-charger" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：家用充電怎麼選 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：家中車位牆面，接車輛後保桿右側充電孔</p>
     <p class="verdict">慢充過夜對電池健康較友善、離峰電價低廉（約 NT$1.7–2/度），<strong>社群普遍建議「能裝就早裝」</strong>，因社區申請門檻與工料成本近年呈上升趨勢。</p>
 
     <ol class="consensus" style="list-style:decimal; padding-left:18px;">
@@ -1026,7 +1028,7 @@
     </ol>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>Mobile01・家充安裝費用分享串</b><span>車主分享的安裝報價區間從 NT$7,875 到 NT$64,045 不等，差異主要來自配線長度與是否需要鑽牆打洞；有透天車主分享完整流程：向台電申請 50A 專用電表→裝設電表箱與配線→鑽牆孔（約 5cm 直徑、深 20cm）→配置開關箱與 50A 無熔絲開關→最後安裝原廠壁掛座。原廠保固交車起 48 個月，透過 Tesla 認證安裝顧問施工另享 24 個月安裝保固。</span></li>
@@ -1047,14 +1049,14 @@
     </div>
 
     <details class="owner-board" data-category="home-charger">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -1079,11 +1081,11 @@
       </div>
       <div class="cat-badges">
         <span class="badge buy">USB 隨身碟必買</span>
-        <span class="badge warn">⚠ 防雷：雜牌速度灌水</span>
+        <span class="badge warn"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L22 20 H2 Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg> 防雷：雜牌速度灌水</span>
       </div>
     </div>
-    <a class="guide-link" href="encyclopedia.html#sentry" target="_blank" rel="noopener">📖 選配指南：行車紀錄/哨兵儲存裝置怎麼選 →</a>
-    <p class="loc-line">📍 安裝位置：USB 插槽（中控台內）、四周鏡頭已內建（B柱／保桿／葉子板／車內後視鏡）</p>
+    <a class="guide-link" href="encyclopedia.html#sentry" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：行車紀錄/哨兵儲存裝置怎麼選 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：USB 插槽（中控台內）、四周鏡頭已內建（B柱／保桿／葉子板／車內後視鏡）</p>
     <p class="verdict">官方最低需求：容量 ≥64GB、持續寫入速度 ≥4MB/s。<strong>關鍵指標是 TBW（累積可寫入量）而非傳輸速度</strong>，因哨兵模式是持續覆蓋寫入。額外行車記錄器則看個人需求。</p>
 
     <div class="table-scroll">
@@ -1099,7 +1101,7 @@
     </div>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>Mobile01・三星隨身碟開箱</b><span>有車主發現「特斯拉官方隨身碟其實與 Samsung BAR Plus USB 3.1 是同款」，但售價只要一半，不少車主因此轉買 Samsung BAR Plus 取代原廠款；也有車主進一步升級 Samsung T7 Shield 1TB 行動 SSD，理由是「128GB 容量對哨兵模式錄影來說偏小，很快就會被洗掉舊片段」，換大容量後保存時間明顯拉長、讀寫更穩定不易掉幀。</span></li>
@@ -1119,14 +1121,14 @@
     </div>
 
     <details class="owner-board" data-category="sentry">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -1151,11 +1153,11 @@
       </div>
       <div class="cat-badges">
         <span class="badge buy">必買</span>
-        <span class="badge warn">⚠ 防雷：夾式斷裂/吸盤脫落</span>
+        <span class="badge warn"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L22 20 H2 Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg> 防雷：夾式斷裂/吸盤脫落</span>
       </div>
     </div>
-    <a class="guide-link" href="encyclopedia.html#phone-mount" target="_blank" rel="noopener">📖 選配指南：手機架怎麼選才不踩雷 →</a>
-    <p class="loc-line">📍 安裝位置：出風口、螢幕旁／中控隱藏支臂</p>
+    <a class="guide-link" href="encyclopedia.html#phone-mount" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：手機架怎麼選才不踩雷 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：出風口、螢幕旁／中控隱藏支臂</p>
     <p class="verdict">Tesla 導航/音樂/通話高度依賴手機投屏與連線，<strong>車主幾乎人手一組手機架。</strong></p>
 
     <div class="table-scroll">
@@ -1170,7 +1172,7 @@
     </div>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>PTT car板・車用手機架苦惱許久</b><span>原 po 是先前手機架多次掉落的受害者，回文中多位網友表示磁吸式「從沒掉過」、「很穩」，並建議「用 MagSafe 就不會想再用夾的」；另一篇〈車用手機架真的有穩的嗎〉原 po 抱怨蝦皮評價「多為洗評」，回文推薦百元價位的 Sumitap 磁吸架「穩到不行」，以及 Ram Mount、Proclip、Quad Lock、Peak Design 等中高端選項，核心結論是「價格大致決定穩定度」，但也有例外。</span></li>
@@ -1191,14 +1193,14 @@
     </div>
 
     <details class="owner-board" data-category="phone-mount">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -1223,8 +1225,8 @@
       </div>
       <span class="badge need">選配（依載物習慣）</span>
     </div>
-    <a class="guide-link" href="encyclopedia.html#trunk-organizer" target="_blank" rel="noopener">📖 選配指南：後廂收納怎麼選 →</a>
-    <p class="loc-line">📍 安裝位置：後行李廂</p>
+    <a class="guide-link" href="encyclopedia.html#trunk-organizer" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：後廂收納怎麼選 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：後行李廂</p>
     <p class="verdict">對常買菜、露營、載運動器材的車主實用性高，<strong>但非所有車主都有強烈需求。</strong></p>
 
     <div class="table-scroll">
@@ -1239,7 +1241,7 @@
     </div>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>綜合車主心得・分隔收納實用性</b><span>有車主分享用防潑水橡膠材質收納盒收納「洗車用品、雨傘、跑鞋」，優點是「不怕水，髒了整個拿起來沖水」，解決原廠後廂沒有分隔、雜物滾動的問題；分隔式設計防止購物袋傾倒滑動，是討論度最高的實用功能。</span></li>
@@ -1261,14 +1263,14 @@
     </div>
 
     <details class="owner-board" data-category="trunk-organizer">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -1293,11 +1295,11 @@
       </div>
       <div class="cat-badges">
         <span class="badge buy">必買</span>
-        <span class="badge warn">⚠ 防雷：年式不合</span>
+        <span class="badge warn"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L22 20 H2 Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg> 防雷：年式不合</span>
       </div>
     </div>
-    <a class="guide-link" href="encyclopedia.html#mudflaps" target="_blank" rel="noopener">📖 選配指南：擋泥板怎麼選 →</a>
-    <p class="loc-line">📍 安裝位置：前後輪拱下緣</p>
+    <a class="guide-link" href="encyclopedia.html#mudflaps" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：擋泥板怎麼選 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：前後輪拱下緣</p>
     <p class="verdict"><strong>台灣多雨，沒有擋泥板下雨天側裙很快就髒，是不少車主雨天後才後悔沒早裝的配件之一。</strong>能有效阻擋輪胎捲起的沙塵與泥水噴濺車身側面。</p>
 
     <div class="table-scroll">
@@ -1312,7 +1314,7 @@
     </div>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>特斯拉一號・3W 免打孔擋泥板實測</b><span>車主原本覺得擋泥板「多此一舉」，直到某次雨天親身經歷側裙被泥水噴得又髒又臭，才體會到擋泥板的實用性，形容裝上 3W 免打孔擋泥板後是「雨天給我正義的鐵拳」——不只是裝飾，是真的有用，能避免每次下雨就得重洗側裙。</span></li>
@@ -1331,14 +1333,14 @@
     </div>
 
     <details class="owner-board" data-category="mudflaps">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -1363,8 +1365,8 @@
       </div>
       <span class="badge need">看個人需求</span>
     </div>
-    <a class="guide-link" href="encyclopedia.html#bugnet" target="_blank" rel="noopener">📖 選配指南：防蟲網怎麼選 →</a>
-    <p class="loc-line">📍 安裝位置：前保桿下方進氣口／水箱護網</p>
+    <a class="guide-link" href="encyclopedia.html#bugnet" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：防蟲網怎麼選 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：前保桿下方進氣口／水箱護網</p>
     <p class="verdict">本質是「阻擋雜物進入冷排與進氣區」的防護件，不是性能或美觀件。<strong>是否值得裝，取決於用車環境</strong>——原廠保養端傾向不建議裝，因為更在意整體散熱穩定與後續清潔維護責任。</p>
 
     <div class="table-scroll">
@@ -1380,7 +1382,7 @@
     </div>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>懂车帝・防蟲網必要性討論</b><span>有車主指出雖然原廠保養手冊沒特別要求安裝，但實際跑山路後發現冷排卡了不少蟲屍與植物碎屑，認為值得裝；也有車主的選擇很務實：「像常停樹下、常跑山區、車上常見蟲屍的人就覺得值得；平常多在市區、洗車又勤的人就覺得麻煩」。</span></li>
@@ -1399,14 +1401,14 @@
     </div>
 
     <details class="owner-board" data-category="bugnet">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -1431,8 +1433,8 @@
       </div>
       <span class="badge need">看個人需求（資料有限）</span>
     </div>
-    <a class="guide-link" href="encyclopedia.html#ac-cover" target="_blank" rel="noopener">📖 選配指南：冷氣保護罩怎麼選 →</a>
-    <p class="loc-line">📍 安裝位置：冷氣濾網艙（手套箱內側）、前方冷凝器區域</p>
+    <a class="guide-link" href="encyclopedia.html#ac-cover" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：冷氣保護罩怎麼選 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：冷氣濾網艙（手套箱內側）、前方冷凝器區域</p>
     <p class="verdict">這個品類在台灣車主論壇上的討論度遠低於其他配件。<strong>多數車主提到的其實是「冷氣濾網」定期更換或「冷氣系統保養」（清潔散熱片、蒸發器），而不是一個獨立販售的「保護罩」商品</strong>；若你指的是保護前方冷凝器/散熱排的護網，概念上與防蟲網高度重疊，可合併參考上一項。</p>
 
     <div class="table-scroll">
@@ -1447,7 +1449,7 @@
     </div>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>資料蒐集誠實說明</b><span>搜尋公開論壇後發現，這個品類目前沒有查到明確、獨立的「冷氣保護罩」熱銷商品或車主實測心得；台灣特斯拉官方有推出全車系冷氣系統保養方案（含蒸發器清潔），車主 Facebook 社團也有討論冷氣異味/壓縮機噪音的保養案例，但都不是「保護罩」這種一次性配件。如果你買到或看過具體的「冷氣保護罩」商品，歡迎透過下方留言分享連結，我們會更新這個段落。</span></li>
@@ -1463,14 +1465,14 @@
     </div>
 
     <details class="owner-board" data-category="ac-cover">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -1495,8 +1497,8 @@
       </div>
       <span class="badge need">選配（純外觀升級）</span>
     </div>
-    <a class="guide-link" href="encyclopedia.html#side-step" target="_blank" rel="noopener">📖 選配指南：腳踏板怎麼選 →</a>
-    <p class="loc-line">📍 安裝位置：左右車門下緣門檻</p>
+    <a class="guide-link" href="encyclopedia.html#side-step" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：腳踏板怎麼選 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：左右車門下緣門檻</p>
     <p class="verdict">官方迎賓踏板具備照明功能，每塊踏板搭配磁控開關、由自有電池供電、不佔用車輛電力，<strong>是進出車艙時的質感細節提升，以外觀與門檻烤漆保護為主，非結構性配件</strong>。</p>
 
     <div class="table-scroll">
@@ -1511,7 +1513,7 @@
     </div>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>資料蒐集誠實說明</b><span>這個品類目前公開論壇上的具體車主使用心得不多，多數資訊來自官方商店與淘寶賣場的產品說明，尚未蒐集到大量長期使用回饋。如果你有實際安裝經驗（例如副廠款的照明持久度、防水性），歡迎透過下方留言分享，我們會更新這個段落。</span></li>
@@ -1529,14 +1531,14 @@
     </div>
 
     <details class="owner-board" data-category="side-step">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -1561,8 +1563,8 @@
       </div>
       <span class="badge need">選配（CP值高）</span>
     </div>
-    <a class="guide-link" href="encyclopedia.html#cupholder" target="_blank" rel="noopener">📖 選配指南：飲料杯套怎麼選 →</a>
-    <p class="loc-line">📍 安裝位置：中控台前排杯架</p>
+    <a class="guide-link" href="encyclopedia.html#cupholder" target="_blank" rel="noopener"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg> 選配指南：飲料杯套怎麼選 →</a>
+    <p class="loc-line"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> 安裝位置：中控台前排杯架</p>
     <p class="verdict">原廠中控杯架偏深、瓶身較細的飲料容易搖晃噴濺，<strong>矽膠杯套/限位器是低成本解決方案，清洗也方便</strong>。</p>
 
     <div class="table-scroll">
@@ -1577,7 +1579,7 @@
     </div>
 
     <details class="reviews-collapse">
-      <summary>💬 車主真實評價（點開看更多）</summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 車主真實評價（點開看更多）</summary>
       <div class="reviews-body">
       <ul class="owner-quotes">
       <li><b>YouTube Shorts・高雄車主分享</b><span>有車主分享自己選購杯架限位器的心得，強調「防搖晃、好清洗、TPE環保材質」是主要考量，而非造型好不好看。</span></li>
@@ -1597,14 +1599,14 @@
     </div>
 
     <details class="owner-board" data-category="cupholder">
-      <summary>💬 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
+      <summary><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> 分享你的心得／查看車友回饋 <span class="toggle-icon">＋</span></summary>
       <div class="owner-board-body">
         <ul class="submitted-list" data-list></ul>
         <p class="submitted-empty" data-empty>點開後會從資料庫載入所有車友的真實留言。</p>
         <form class="feedback-form" data-form>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
-            <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
+            <button type="button" class="seg-btn active" data-sentiment="positive"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評</button>
+            <button type="button" class="seg-btn" data-sentiment="negative"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評</button>
           </div>
           <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
           <div class="brand-select" data-brands></div>
@@ -1629,7 +1631,7 @@
     var toggle = document.getElementById('themeToggle');
     function applyIcon() {
       var cur = document.documentElement.getAttribute('data-theme') || 'light';
-      toggle.textContent = cur === 'dark' ? '☀️' : '🌙';
+      toggle.textContent = cur === 'dark' ? '<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>' : '<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5Z"/></svg>';
     }
     applyIcon();
     toggle.addEventListener('click', function () {
@@ -1766,7 +1768,7 @@
       list.forEach(function (item) {
         var li = document.createElement('li');
         var tagClass = item.sentiment === 'positive' ? 'pos' : 'neg';
-        var tagLabel = item.sentiment === 'positive' ? '👍 正評' : '👎 負評';
+        var tagLabel = item.sentiment === 'positive' ? '<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg> 正評' : '<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg> 負評';
         var name = item.name ? escapeHtml(item.name) : '匿名車主';
         var date = new Date(item.ts);
         var dateStr = date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate();
@@ -1802,6 +1804,23 @@
         });
         brandBox.appendChild(chip);
       });
+      var otherChip = document.createElement('button');
+      otherChip.type = 'button';
+      otherChip.className = 'brand-chip';
+      otherChip.textContent = '其他';
+      var otherInput = document.createElement('input');
+      otherInput.type = 'text';
+      otherInput.className = 'fb-name';
+      otherInput.placeholder = '請輸入品牌名稱';
+      otherInput.style.display = 'none';
+      otherInput.style.marginTop = '6px';
+      otherChip.addEventListener('click', function () {
+        otherChip.classList.toggle('active');
+        otherInput.style.display = otherChip.classList.contains('active') ? '' : 'none';
+        if (otherChip.classList.contains('active')) { otherInput.focus(); }
+      });
+      brandBox.appendChild(otherChip);
+      brandBox.insertAdjacentElement('afterend', otherInput);
 
       board.addEventListener('toggle', function () {
         if (board.open && !loaded) {
@@ -1829,7 +1848,10 @@
         var textInput = form.querySelector('.fb-text');
         var name = nameInput.value.trim();
         var text = textInput.value.trim();
-        var selectedBrands = Array.prototype.slice.call(brandBox.querySelectorAll('.brand-chip.active')).map(function (c) { return c.textContent; });
+        var selectedBrands = Array.prototype.slice.call(brandBox.querySelectorAll('.brand-chip.active')).map(function (c) {
+          if (c === otherChip) { return otherInput.value.trim() || '其他'; }
+          return c.textContent;
+        }).filter(function (v) { return v; });
         if (!text) { return; }
 
         var submitBtn = form.querySelector('.fb-submit');
@@ -1859,6 +1881,8 @@
         nameInput.value = '';
         textInput.value = '';
         brandBox.querySelectorAll('.brand-chip.active').forEach(function (c) { c.classList.remove('active'); });
+        otherInput.value = '';
+        otherInput.style.display = 'none';
         segBtns.forEach(function (b) { b.classList.remove('active'); });
         board.querySelector('.seg-btn[data-sentiment="positive"]').classList.add('active');
       });
@@ -1875,7 +1899,7 @@
       var statsEl = document.createElement('div');
       statsEl.className = 'live-stats';
       statsEl.setAttribute('data-live-stats', cat.id);
-      statsEl.innerHTML = '<span class="live-empty">📊 讀取車友留言統計中…</span>';
+      statsEl.innerHTML = '<span class="live-empty"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M11 20V4M18 20v-6"/><path d="M2 20h20"/></svg> 讀取車友留言統計中…</span>';
       verdict.insertAdjacentElement('afterend', statsEl);
     });
 
@@ -1899,7 +1923,7 @@
         var cat = el.getAttribute('data-live-stats');
         var stat = byCat[cat];
         if (!stat || stat.total === 0) {
-          el.innerHTML = '<span class="live-empty">📊 目前還沒有車友留言，成為第一個分享心得的人吧！</span>';
+          el.innerHTML = '<span class="live-empty"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M11 20V4M18 20v-6"/><path d="M2 20h20"/></svg> 目前還沒有車友留言，成為第一個分享心得的人吧！</span>';
           return;
         }
         var pct = Math.round((stat.positive / stat.total) * 100);
@@ -1907,7 +1931,7 @@
         Object.keys(stat.brandCounts).forEach(function (b) {
           if (stat.brandCounts[b] > topCount) { topBrand = b; topCount = stat.brandCounts[b]; }
         });
-        var html = '📊 根據 <b>' + stat.total + '</b> 則車友留言：<b>' + pct + '%</b> 正評';
+        var html = '<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M11 20V4M18 20v-6"/><path d="M2 20h20"/></svg> 根據 <b>' + stat.total + '</b> 則車友留言：<b>' + pct + '%</b> 正評';
         if (topBrand) {
           var safeBrand = topBrand.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
           html += '　·　最多人提到「<b>' + safeBrand + '</b>」（' + topCount + ' 次）';

@@ -79,6 +79,8 @@
 
   footer { border-top: 1px solid var(--border); padding: 36px 0 60px; }
   footer p { font-size: 12.5px; color: var(--text-secondary); max-width: 70ch; }
+
+  .inline-icon { width: 14px; height: 14px; vertical-align: -2px; display: inline-block; flex: none; }
 </style>
 </head>
 <body>
@@ -96,9 +98,9 @@
     <div class="site-nav">
       <a href="index.html" class="site-nav-link">配件指南</a>
       <a href="encyclopedia.html" class="site-nav-link active">選配百科</a>
-      <a href="simulator.html" class="site-nav-link">🚀 模擬器</a>
+      <a href="simulator.html" class="site-nav-link"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/><path d="M9 5.5 9.6 7.3M15 5.5 14.4 7.3"/></svg> 模擬器</a>
     </div>
-    <button id="themeToggle" class="theme-toggle" type="button" aria-label="切換深色/淺色模式">🌙</button>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="切換深色/淺色模式"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5Z"/></svg></button>
   </div>
 </div>
 
@@ -370,7 +372,7 @@
     var toggle = document.getElementById('themeToggle');
     function applyIcon() {
       var cur = document.documentElement.getAttribute('data-theme') || 'light';
-      toggle.textContent = cur === 'dark' ? '☀️' : '🌙';
+      toggle.textContent = cur === 'dark' ? '<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>' : '<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5Z"/></svg>';
     }
     applyIcon();
     toggle.addEventListener('click', function () {
