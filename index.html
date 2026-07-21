@@ -197,6 +197,21 @@
   }
   .fb-submit:hover { opacity: 0.85; }
   .fb-hint { font-size: 11.5px; color: var(--text-secondary); margin: 0; }
+  .fb-label { font-size: 11px; color: var(--text-secondary); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; margin: 2px 0 -4px; }
+  .brand-select { display: flex; flex-wrap: wrap; gap: 6px; }
+  .brand-chip {
+    font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text-secondary); cursor: pointer; font-family: var(--font-body);
+  }
+  .brand-chip.active { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+
+  .live-stats {
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 12.5px;
+    color: var(--text-secondary); margin: 10px 0 20px; padding: 10px 14px;
+    background: var(--badge-neutral-bg); border-radius: 8px;
+  }
+  .live-stats b { color: var(--text); }
+  .live-stats .live-empty { font-style: italic; }
   .verdict { font-size: 15px; color: var(--text-secondary); max-width: 70ch; margin: 8px 0 22px; }
   .verdict strong { color: var(--text); }
 
@@ -406,6 +421,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -480,6 +497,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -553,6 +572,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -621,6 +642,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -690,6 +713,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -743,6 +768,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -817,6 +844,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -888,6 +917,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -959,6 +990,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -1023,6 +1056,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -1093,6 +1128,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -1163,6 +1200,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -1231,6 +1270,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -1299,6 +1340,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -1365,6 +1408,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -1427,6 +1472,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -1491,6 +1538,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -1557,6 +1606,8 @@
             <button type="button" class="seg-btn active" data-sentiment="positive">👍 正評</button>
             <button type="button" class="seg-btn" data-sentiment="negative">👎 負評</button>
           </div>
+          <p class="fb-label">針對哪個品牌？（可複選，選填）</p>
+          <div class="brand-select" data-brands></div>
           <input type="text" class="fb-name" placeholder="暱稱（選填）" maxlength="30">
           <textarea class="fb-text" placeholder="分享你的實際使用心得，例如用了多久、遇到什麼狀況..." maxlength="500" rows="3" required></textarea>
           <button type="submit" class="fb-submit">送出心得</button>
@@ -1634,6 +1685,26 @@
       'mudflaps': '擋泥板', 'bugnet': '防蟲網', 'ac-cover': '冷氣保護罩',
       'side-step': '腳踏板', 'cupholder': '飲料杯套'
     };
+    var CATEGORY_BRANDS = {
+      'tint': ['舒熱佳 SolarGard', 'Tesla 原廠 3M 專案', 'V-Kool 維固', 'XPEL'],
+      'ppf': ['STEK', 'XPEL', 'SunTek', '3M'],
+      'mats': ['3D 卡固', 'TPARTS／黑洛 HALOBLK', 'KC 精選', '淘寶 3W（集運）'],
+      'screen': ['Spigen GlasTR EZ FIT', 'JOWUA', '9H 玻璃貼（其他品牌）', 'PET 軟膜（其他品牌）'],
+      'wheels': ['原廠 Aero蓋／Photon', '副廠 ABS 輪圈蓋', '直上運動化鍛造輪圈'],
+      'badges': ['副廠卡鉗蓋', '車標貼／改色件'],
+      'sunshade': ['JOWUA 記憶金屬伸縮式', 'Levoltup 電動遮陽簾', '磁吸式側窗（其他品牌）'],
+      'wireless-charge': ['JOWUA 六維隱藏車架', '淘寶 绿聯 UGREEN', 'Tesery／TWRAPS／Aporia'],
+      'storage': ['JOWUA', 'Tesla 原廠中控台托盤', '蝦皮雜牌'],
+      'home-charger': ['Tesla 認證安裝商', '副廠壁掛充電座'],
+      'sentry': ['Samsung BAR Plus', '創見 JetFlash 920', 'WD Purple／Red SSD'],
+      'phone-mount': ['JOWUA 隱藏支臂', '淘寶 绿聯 UGREEN', '出風口夾式（其他品牌）'],
+      'trunk-organizer': ['JOWUA 行李廂全套組合', 'Tesla 原廠儲物盒', '玉米爸／EVWave'],
+      'mudflaps': ['Tesla 原廠擋泥板', '3W 免打孔（淘寶／EVWave）', '蝦皮／BigGo 副廠款'],
+      'bugnet': ['粗網（單層鋁網）', 'EVWave 可拆卸式', '細網（雙層防蟲紗）'],
+      'ac-cover': ['Tesla 原廠冷氣濾網', '全車系冷氣保養方案'],
+      'side-step': ['Tesla 原廠迎賓踏板', '副廠不鏽鋼／碳纖紋', '淘寶迎賓踏板'],
+      'cupholder': ['Jowua 杯架組', '淘寶／蝦皮矽膠杯套', '跨境熊貓造型款']
+    };
 
     function escapeHtml(str) {
       var div = document.createElement('div');
@@ -1662,7 +1733,7 @@
         return r.json();
       }).then(function (rows) {
         var normalized = rows.map(function (row) {
-          return { sentiment: row.sentiment, name: row.name, text: row.content, ts: new Date(row.created_at).getTime() };
+          return { sentiment: row.sentiment, name: row.name, text: row.content, ts: new Date(row.created_at).getTime(), brands: row.brands || [] };
         });
         callback(normalized);
       }).catch(function () {
@@ -1670,11 +1741,11 @@
       });
     }
 
-    function submitRemoteComment(category, sentiment, name, text, callback) {
+    function submitRemoteComment(category, sentiment, name, text, brands, callback) {
       fetch(SUPABASE_URL + '/rest/v1/reviews', {
         method: 'POST',
         headers: supabaseHeaders({ 'Content-Type': 'application/json', Prefer: 'return=representation' }),
-        body: JSON.stringify({ category: category, sentiment: sentiment, name: name || null, content: text })
+        body: JSON.stringify({ category: category, sentiment: sentiment, name: name || null, content: text, brands: brands.length ? brands : null })
       }).then(function (r) {
         if (!r.ok) { throw new Error('insert failed'); }
         return r.json();
@@ -1699,7 +1770,10 @@
         var name = item.name ? escapeHtml(item.name) : '匿名車主';
         var date = new Date(item.ts);
         var dateStr = date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate();
-        li.innerHTML = '<span class="s-meta"><span class="s-tag ' + tagClass + '">' + tagLabel + '</span>' + name + ' · ' + dateStr + '</span><span>' + escapeHtml(item.text) + '</span>';
+        var brandsHtml = (item.brands && item.brands.length)
+          ? ' <span class="s-tag" style="background:var(--bg-elevated);color:var(--text-secondary);border:1px solid var(--border)">' + item.brands.map(escapeHtml).join('、') + '</span>'
+          : '';
+        li.innerHTML = '<span class="s-meta"><span class="s-tag ' + tagClass + '">' + tagLabel + '</span>' + name + ' · ' + dateStr + brandsHtml + '</span><span>' + escapeHtml(item.text) + '</span>';
         listEl.appendChild(li);
       });
     }
@@ -1716,6 +1790,19 @@
 
     document.querySelectorAll('.owner-board').forEach(function (board) {
       var loaded = false;
+      var category0 = board.getAttribute('data-category');
+      var brandBox = board.querySelector('[data-brands]');
+      (CATEGORY_BRANDS[category0] || []).forEach(function (brandName) {
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'brand-chip';
+        chip.textContent = brandName;
+        chip.addEventListener('click', function () {
+          chip.classList.toggle('active');
+        });
+        brandBox.appendChild(chip);
+      });
+
       board.addEventListener('toggle', function () {
         if (board.open && !loaded) {
           loaded = true;
@@ -1742,13 +1829,14 @@
         var textInput = form.querySelector('.fb-text');
         var name = nameInput.value.trim();
         var text = textInput.value.trim();
+        var selectedBrands = Array.prototype.slice.call(brandBox.querySelectorAll('.brand-chip.active')).map(function (c) { return c.textContent; });
         if (!text) { return; }
 
         var submitBtn = form.querySelector('.fb-submit');
         submitBtn.disabled = true;
         submitBtn.textContent = '送出中…';
 
-        submitRemoteComment(category, sentiment, name, text, function (ok) {
+        submitRemoteComment(category, sentiment, name, text, selectedBrands, function (ok) {
           submitBtn.disabled = false;
           submitBtn.textContent = '送出心得';
           if (ok) {
@@ -1756,21 +1844,79 @@
             loadAndRender(board);
           } else {
             var list = loadLocalComments(category);
-            list.push({ sentiment: sentiment, name: name, text: text, ts: Date.now() });
+            list.push({ sentiment: sentiment, name: name, text: text, ts: Date.now(), brands: selectedBrands });
             saveLocalComments(category, list);
             alert('留言送出失敗（可能是網路問題），已先暫存在你的瀏覽器，稍後可以再試一次。');
           }
         });
 
+        var brandLine = selectedBrands.length ? ('\n品牌：' + selectedBrands.join('、')) : '';
         var subject = '[Tesla配件回饋] ' + categoryLabel + '（' + (sentiment === 'positive' ? '正評' : '負評') + '）';
-        var body = '配件類別：' + categoryLabel + '\n評價：' + (sentiment === 'positive' ? '正評' : '負評') + '\n暱稱：' + (name || '匿名') + '\n\n心得內容：\n' + text;
+        var body = '配件類別：' + categoryLabel + '\n評價：' + (sentiment === 'positive' ? '正評' : '負評') + brandLine + '\n暱稱：' + (name || '匿名') + '\n\n心得內容：\n' + text;
         var mailto = 'mailto:' + FEEDBACK_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         window.location.href = mailto;
 
         nameInput.value = '';
         textInput.value = '';
+        brandBox.querySelectorAll('.brand-chip.active').forEach(function (c) { c.classList.remove('active'); });
         segBtns.forEach(function (b) { b.classList.remove('active'); });
         board.querySelector('.seg-btn[data-sentiment="positive"]').classList.add('active');
+      });
+    });
+  })();
+
+  (function () {
+    var SUPABASE_URL = 'https://eczeawvbrntkyphxyqqp.supabase.co';
+    var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjemVhd3Zicm50a3lwaHh5cXFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ2MzU5OTEsImV4cCI6MjEwMDIxMTk5MX0.raB8HwbNv_dcvQCHS7V-2jWIn-cKXefFb3_gGw2RM0E';
+
+    document.querySelectorAll('.category').forEach(function (cat) {
+      var verdict = cat.querySelector('.verdict');
+      if (!verdict) { return; }
+      var statsEl = document.createElement('div');
+      statsEl.className = 'live-stats';
+      statsEl.setAttribute('data-live-stats', cat.id);
+      statsEl.innerHTML = '<span class="live-empty">📊 讀取車友留言統計中…</span>';
+      verdict.insertAdjacentElement('afterend', statsEl);
+    });
+
+    fetch(SUPABASE_URL + '/rest/v1/reviews?select=category,sentiment,brands', {
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY }
+    }).then(function (r) {
+      if (!r.ok) { throw new Error('bad response'); }
+      return r.json();
+    }).then(function (rows) {
+      var byCat = {};
+      rows.forEach(function (row) {
+        var c = row.category;
+        if (!byCat[c]) { byCat[c] = { total: 0, positive: 0, brandCounts: {} }; }
+        byCat[c].total++;
+        if (row.sentiment === 'positive') { byCat[c].positive++; }
+        (row.brands || []).forEach(function (b) {
+          byCat[c].brandCounts[b] = (byCat[c].brandCounts[b] || 0) + 1;
+        });
+      });
+      document.querySelectorAll('[data-live-stats]').forEach(function (el) {
+        var cat = el.getAttribute('data-live-stats');
+        var stat = byCat[cat];
+        if (!stat || stat.total === 0) {
+          el.innerHTML = '<span class="live-empty">📊 目前還沒有車友留言，成為第一個分享心得的人吧！</span>';
+          return;
+        }
+        var pct = Math.round((stat.positive / stat.total) * 100);
+        var topBrand = null, topCount = 0;
+        Object.keys(stat.brandCounts).forEach(function (b) {
+          if (stat.brandCounts[b] > topCount) { topBrand = b; topCount = stat.brandCounts[b]; }
+        });
+        var html = '📊 根據 <b>' + stat.total + '</b> 則車友留言：<b>' + pct + '%</b> 正評';
+        if (topBrand) {
+          var safeBrand = topBrand.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          html += '　·　最多人提到「<b>' + safeBrand + '</b>」（' + topCount + ' 次）';
+        }
+        el.innerHTML = html;
+      });
+    }).catch(function () {
+      document.querySelectorAll('[data-live-stats]').forEach(function (el) {
+        el.style.display = 'none';
       });
     });
   })();
