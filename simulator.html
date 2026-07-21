@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23171a20'/%3E%3Cpath d='M13 2 L3 14 H10 L8 22 L21 8 H13 Z' fill='%23e82127'/%3E%3C/svg%3E" />
+<title>Tesla 交車配件模擬器｜隔熱紙試算 + 清單預算</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<style>
+  :root {
+    --bg: #0B0B0C;
+    --bg-panel: #17181B;
+    --bg-elevated: #1D1F23;
+    --border: #2A2C30;
+    --text: #FFFFFF;
+    --text-secondary: #8E8E93;
+    --accent: #E82127;
+    --success: #00E676;
+    --font-display: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    --font-body: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body);
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+  .nav {
+    position: sticky; top: 0; z-index: 50; background: rgba(11,11,12,0.88);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .wordmark { font-family: var(--font-display); font-weight: 800; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+  .wordmark span { color: var(--accent); }
+  .back-link { font-size: 13px; font-weight: 600; color: var(--text-secondary); text-decoration: none; white-space: nowrap; }
+  .back-link:hover { color: var(--accent); }
+
+  .hero { padding: 40px 0 24px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 12px; }
+  h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 12px; max-width: 20ch; }
+  .hero p { font-size: 15px; color: var(--text-secondary); max-width: 62ch; margin: 0; }
+
+  main.grid { display: grid; grid-template-columns: 1fr; gap: 24px; padding: 8px 0 60px; }
+  @media (min-width: 980px) { main.grid { grid-template-columns: 420px 1fr; align-items: start; } }
+
+  .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+  .panel + .panel { margin-top: 20px; }
+  .panel-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); margin: 0 0 16px; }
+
+  select.model-select {
+    width: 100%; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text);
+    padding: 10px 12px; border-radius: 8px; font-size: 14px; font-family: var(--font-body);
+  }
+
+  .car-stage { background: var(--bg-elevated); border-radius: 12px; margin: 16px 0; padding: 20px 12px 10px; position: relative; }
+  .car-stage svg { width: 100%; height: auto; display: block; }
+  .car-stage .caption { text-align: center; font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary); margin-top: 6px; }
+  .car-body { fill: #202226; stroke: #3a3d42; stroke-width: 1.5; }
+  .car-wheel { fill: #111214; stroke: #3a3d42; stroke-width: 2; }
+  .glass { stroke: #4a4d52; stroke-width: 1; transition: fill-opacity 0.25s ease; }
+
+  .slider-block { margin-bottom: 18px; }
+  .slider-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; margin-bottom: 8px; }
+  .slider-row .val { font-family: var(--font-mono); font-weight: 700; color: var(--accent); }
+  input[type="range"] {
+    width: 100%; -webkit-appearance: none; height: 4px; border-radius: 2px; background: var(--border); outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); cursor: pointer; border: 2px solid #fff;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 16px; height: 16px; border-radius: 50%; background: var(--accent); cursor: pointer; border: 2px solid #fff;
+  }
+
+  .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .metric { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .metric .k { font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; }
+  .metric .v { font-size: 13px; font-weight: 700; }
+  .metric .v.warn { color: #FFB020; }
+  .metric .v.ok { color: var(--success); }
+
+  .progress-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .progress-num { font-family: var(--font-display); font-weight: 800; font-size: 30px; }
+  .progress-sub { font-size: 12px; color: var(--text-secondary); }
+  .progress-bar { width: 100%; height: 8px; border-radius: 999px; background: var(--bg-elevated); border: 1px solid var(--border); overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; background: var(--success); border-radius: 999px; transition: width 0.4s ease; }
+  .budget-row { display: flex; justify-content: space-between; align-items: center; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; }
+  .budget-row .amount { font-family: var(--font-mono); font-weight: 700; font-size: 16px; }
+
+  .share-btn {
+    width: 100%; background: var(--accent); color: #fff; border: none; padding: 14px; border-radius: 10px;
+    font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .share-btn:hover { opacity: 0.9; }
+  .share-hint { font-size: 11px; color: var(--text-secondary); text-align: center; margin: 8px 0 0; }
+
+  .tabs { display: flex; gap: 6px; overflow-x: auto; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 6px; margin-bottom: 14px; }
+  .tab-btn {
+    flex: none; padding: 9px 16px; border-radius: 8px; border: none; background: transparent; color: var(--text-secondary);
+    font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--bg-elevated); color: var(--accent); }
+
+  .item-list { display: grid; gap: 10px; }
+  .item-card {
+    display: flex; align-items: flex-start; gap: 12px; background: var(--bg-panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px; cursor: pointer;
+  }
+  .item-card.checked { border-color: var(--success); background: #14201a; }
+  .item-card input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--success); margin-top: 2px; flex: none; cursor: pointer; }
+  .item-main { flex: 1; min-width: 0; }
+  .item-name { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .item-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 10.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-secondary); }
+  .tag.badge-buy { color: var(--success); border-color: var(--success); }
+  .tag.badge-optional { color: var(--text-secondary); }
+  .item-price { text-align: right; flex: none; }
+  .item-price .amount { font-family: var(--font-mono); font-weight: 700; font-size: 14px; }
+  .item-price .label { font-size: 10px; color: var(--text-secondary); margin-top: 2px; }
+
+  footer { border-top: 1px solid var(--border); padding: 30px 0 50px; }
+  footer p { font-size: 11.5px; color: var(--text-secondary); max-width: 70ch; }
+
+  #shareModal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px;
+  }
+  #shareModal.open { display: flex; }
+  .modal-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; max-width: 420px; width: 100%; text-align: center; }
+  .modal-card canvas { width: 100%; height: auto; border-radius: 10px; margin-bottom: 14px; }
+  .modal-actions { display: flex; gap: 10px; }
+  .modal-actions button, .modal-actions a {
+    flex: 1; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; text-align: center;
+  }
+  .btn-primary { background: var(--accent); color: #fff; border: none; }
+  .btn-secondary { background: var(--bg-elevated); color: var(--text); border: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+
+<div class="nav">
+  <div class="nav-inner">
+    <a class="wordmark" href="#top">TESLA <span>模擬器</span></a>
+    <a class="back-link" href="index.html">← 回配件指南</a>
+  </div>
+</div>
+
+<div class="wrap" id="top">
+  <section class="hero">
+    <p class="eyebrow">Digital Twin Simulator</p>
+    <h1>交車配件模擬器：隔熱紙試算 + 清單預算</h1>
+    <p>拉滑桿看隔熱紙深淺跟隱私/夜視安全的關係，勾選你要買的配件，即時看完成度跟預算，最後產生一張分享卡存下來丟到車友群。目前只收錄 Model 3 / Model Y（其他車型的配件資料還沒做研究，先誠實說沒有）。</p>
+  </section>
+
+  <main class="grid">
+    <section>
+      <div class="panel">
+        <p class="panel-label">Model &amp; Tint</p>
+        <select class="model-select" id="modelSelect">
+          <option value="model3">Tesla Model 3（煥新版）</option>
+          <option value="modely" selected>Tesla Model Y（煥新版）</option>
+        </select>
+
+        <div class="car-stage">
+          <svg id="carSvg" viewBox="0 0 400 180" role="img" aria-label="車身隔熱紙透光度示意圖"></svg>
+          <p class="caption">側面透視示意圖・非實際車身照片</p>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-row"><span>前擋玻璃 VLT（透光度）</span><span class="val" id="frontVal">45%</span></div>
+          <input type="range" id="frontVLT" min="0" max="4" step="1" value="1" list="vltMarks">
+        </div>
+        <div class="slider-block">
+          <div class="slider-row"><span>側窗／後擋 VLT（透光度）</span><span class="val" id="sideVal">20%</span></div>
+          <input type="range" id="sideVLT" min="0" max="4" step="1" value="3" list="vltMarks">
+        </div>
+        <datalist id="vltMarks"><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option></datalist>
+
+        <div class="metric-grid">
+          <div class="metric"><div class="k">隱私等級</div><div class="v" id="privacyVal">中等</div></div>
+          <div class="metric"><div class="k">夜間視線安全</div><div class="v" id="safetyVal">良好</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="panel-label">交車備戰進度</p>
+        <div class="progress-row">
+          <span class="progress-num" id="completionPct">0%</span>
+          <span class="progress-sub" id="checkedCount">已選 0 / 18 件</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        <div class="budget-row"><span>預估總預算</span><span class="amount" id="budgetTotal">NT$ 0</span></div>
+        <button class="share-btn" id="shareBtn">🚀 產生我的分享卡</button>
+        <p class="share-hint">會畫成一張圖，下載後手動傳到 Line／Mobile01（目前沒有後端，不會自動產生預覽連結）</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="tabs" id="tabRow">
+        <button class="tab-btn active" data-tab="all">全部配件</button>
+        <button class="tab-btn" data-tab="essential">交車必備</button>
+        <button class="tab-btn" data-tab="comfort">內裝舒適</button>
+        <button class="tab-btn" data-tab="storage">車內收納</button>
+        <button class="tab-btn" data-tab="protection">外觀防護</button>
+      </div>
+      <div class="item-list" id="itemList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>價格為本站配件指南研究區間之中位數估算，非即時報價；防踩雷標籤與必買/可選/防雷分類，整理自主頁面 18 類配件的深度車主評價研究，非憑空評分。詳細品牌比較請見 <a href="index.html" style="color:var(--accent)">配件指南主頁</a>。</p>
+  </footer>
+</div>
+
+<div id="shareModal">
+  <div class="modal-card">
+    <canvas id="shareCanvas" width="600" height="750"></canvas>
+    <div class="modal-actions">
+      <a href="#" id="downloadLink" class="btn-primary" download="tesla-checklist.png">下載圖片</a>
+      <button class="btn-secondary" id="closeModal">關閉</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var VLT_STEPS = [5, 20, 35, 45, 70];
+
+  var ACCESSORIES = [
+    { id: 'tint', name: '隔熱紙', price: 25900, badge: 'buy', tag: '深色系需留意內反光', cat: 'essential' },
+    { id: 'mats', name: '腳踏墊（TPE全罩式）', price: 5150, badge: 'buy', tag: '務必核對年式/驅動版本', cat: 'essential' },
+    { id: 'home-charger', name: '家用充電座安裝', price: 75000, badge: 'buy', tag: '報價依配線距離差異大', cat: 'essential' },
+    { id: 'sentry', name: '行車紀錄/哨兵隨身碟', price: 5250, badge: 'buy', tag: '認明TBW耐寫規格', cat: 'essential' },
+    { id: 'phone-mount', name: '車用手機架', price: 1400, badge: 'buy', tag: '磁吸優於出風口夾式', cat: 'essential' },
+    { id: 'screen', name: '螢幕保護貼', price: 1100, badge: 'optional', tag: 'Model Y煥新版需16吋專屬版', cat: 'essential' },
+    { id: 'sunshade', name: '遮陽簾', price: 2000, badge: 'buy', tag: '硬式卡榫需留意安全氣囊', cat: 'comfort' },
+    { id: 'wireless-charge', name: '無線充電板', price: 2000, badge: 'optional', tag: '雜牌板容易發燙', cat: 'comfort' },
+    { id: 'cupholder', name: '飲料杯套', price: 750, badge: 'optional', tag: '部分跨境款不適用煥新版', cat: 'comfort' },
+    { id: 'ac-cover', name: '冷氣濾網/保護罩', price: 750, badge: 'optional', tag: '多數資訊其實是保養非配件', cat: 'comfort' },
+    { id: 'storage', name: '中控台收納盒', price: 1500, badge: 'buy', tag: '踩雷率最高，務必核年式', cat: 'storage' },
+    { id: 'trunk-organizer', name: '後行李廂收納盒', price: 3900, badge: 'optional', tag: 'Model 3/Y版型不共用', cat: 'storage' },
+    { id: 'ppf', name: '包膜／PPF（犀牛皮）', price: 50000, badge: 'optional', tag: '報價落差大，選店比選牌重要', cat: 'protection' },
+    { id: 'wheels', name: '輪圈蓋', price: 3250, badge: 'optional', tag: '副廠蓋易鬆脫掉落', cat: 'protection' },
+    { id: 'mudflaps', name: '擋泥板', price: 1650, badge: 'buy', tag: '年式不合是常見雷', cat: 'protection' },
+    { id: 'bugnet', name: '防蟲網', price: 1000, badge: 'optional', tag: '依用車環境決定是否需要', cat: 'protection' },
+    { id: 'side-step', name: '腳踏板（迎賓踏板）', price: 1900, badge: 'optional', tag: '純外觀升級', cat: 'protection' },
+    { id: 'badges', name: '車標／卡鉗蓋', price: 1150, badge: 'optional', tag: '純外觀，無實際功能', cat: 'protection' }
+  ];
+
+  var STORAGE_KEY = 'tesla-simulator-checked';
+  var checked = {};
+  try { checked = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { checked = {}; }
+
+  var activeTab = 'all';
+
+  var carSvg = document.getElementById('carSvg');
+  var frontSlider = document.getElementById('frontVLT');
+  var sideSlider = document.getElementById('sideVLT');
+
+  var CARS = {
+    model3: {
+      body: 'M30,130 C30,122 40,116 55,115 L85,112 C105,85 145,65 195,63 C245,61 285,76 305,98 L325,112 C340,113 350,118 353,128 L353,140 L30,140 Z',
+      windshield: '100,112 140,68 168,66 138,112',
+      side: '150,65 250,63 292,96 155,98',
+      wheelL: 90, wheelR: 290
+    },
+    modely: {
+      body: 'M30,130 C30,122 40,116 55,115 L85,112 C97,80 130,55 190,50 C250,45 295,62 315,88 L325,112 C340,113 350,118 353,128 L353,140 L30,140 Z',
+      windshield: '95,112 132,58 162,54 135,112',
+      side: '145,53 245,48 288,90 150,95',
+      wheelL: 90, wheelR: 290
+    }
+  };
+
+  function renderCar(modelKey) {
+    var c = CARS[modelKey];
+    carSvg.innerHTML =
+      '<path class="car-body" d="' + c.body + '" />' +
+      '<circle class="car-wheel" cx="' + c.wheelL + '" cy="140" r="22" />' +
+      '<circle class="car-wheel" cx="' + c.wheelR + '" cy="140" r="22" />' +
+      '<polygon class="glass" id="glassFront" points="' + c.windshield + '" fill="#0a2a2e" />' +
+      '<polygon class="glass" id="glassSide" points="' + c.side + '" fill="#0a2a2e" />';
+    updateGlassOpacity();
+  }
+
+  function updateGlassOpacity() {
+    var frontVLT = VLT_STEPS[Number(frontSlider.value)];
+    var sideVLT = VLT_STEPS[Number(sideSlider.value)];
+    var frontEl = document.getElementById('glassFront');
+    var sideEl = document.getElementById('glassSide');
+    if (frontEl) frontEl.style.fillOpacity = 1 - (frontVLT / 100);
+    if (sideEl) sideEl.style.fillOpacity = 1 - (sideVLT / 100);
+    document.getElementById('frontVal').textContent = frontVLT + '%';
+    document.getElementById('sideVal').textContent = sideVLT + '%';
+    updateMetrics(frontVLT, sideVLT);
+  }
+
+  function updateMetrics(frontVLT, sideVLT) {
+    var privacy = '低（外面看得很清楚）';
+    if (frontVLT <= 45 || sideVLT <= 20) privacy = '中等（一般日常夠用）';
+    if (frontVLT <= 35 && sideVLT <= 5) privacy = '高（車內幾乎看不到）';
+    var privacyEl = document.getElementById('privacyVal');
+    privacyEl.textContent = privacy;
+
+    var safetyEl = document.getElementById('safetyVal');
+    if (frontVLT < 35) {
+      safetyEl.textContent = '請注意（前擋過暗，夜間/雨天視線會受影響）';
+      safetyEl.className = 'v warn';
+    } else if (frontVLT <= 45) {
+      safetyEl.textContent = '尚可（留意暗處路況）';
+      safetyEl.className = 'v';
+    } else {
+      safetyEl.textContent = '良好';
+      safetyEl.className = 'v ok';
+    }
+  }
+
+  document.getElementById('modelSelect').addEventListener('change', function (e) {
+    renderCar(e.target.value);
+  });
+  frontSlider.addEventListener('input', updateGlassOpacity);
+  sideSlider.addEventListener('input', updateGlassOpacity);
+
+  function saveChecked() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(checked));
+  }
+
+  function renderList() {
+    var listEl = document.getElementById('itemList');
+    listEl.innerHTML = '';
+    ACCESSORIES.filter(function (item) {
+      return activeTab === 'all' || item.cat === activeTab;
+    }).forEach(function (item) {
+      var isChecked = !!checked[item.id];
+      var card = document.createElement('div');
+      card.className = 'item-card' + (isChecked ? ' checked' : '');
+      var badgeLabel = item.badge === 'buy' ? '必買' : '可選';
+      var badgeClass = item.badge === 'buy' ? 'badge-buy' : 'badge-optional';
+      card.innerHTML =
+        '<input type="checkbox" ' + (isChecked ? 'checked' : '') + ' data-id="' + item.id + '">' +
+        '<div class="item-main">' +
+          '<div class="item-name">' + item.name + '</div>' +
+          '<div class="item-tags">' +
+            '<span class="tag ' + badgeClass + '">' + badgeLabel + '</span>' +
+            '<span class="tag">' + item.tag + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="item-price"><div class="amount">NT$' + item.price.toLocaleString() + '</div><div class="label">估算中位數</div></div>';
+      card.addEventListener('click', function (e) {
+        if (e.target.tagName !== 'INPUT') {
+          var cb = card.querySelector('input');
+          cb.checked = !cb.checked;
+        }
+        checked[item.id] = card.querySelector('input').checked;
+        saveChecked();
+        renderList();
+        updateSummary();
+      });
+      listEl.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeTab = btn.getAttribute('data-tab');
+      renderList();
+    });
+  });
+
+  function updateSummary() {
+    var checkedItems = ACCESSORIES.filter(function (item) { return checked[item.id]; });
+    var pct = Math.round((checkedItems.length / ACCESSORIES.length) * 100);
+    var total = checkedItems.reduce(function (sum, item) { return sum + item.price; }, 0);
+    document.getElementById('completionPct').textContent = pct + '%';
+    document.getElementById('checkedCount').textContent = '已選 ' + checkedItems.length + ' / ' + ACCESSORIES.length + ' 件';
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('budgetTotal').textContent = 'NT$ ' + total.toLocaleString();
+  }
+
+  renderCar('modely');
+  renderList();
+  updateSummary();
+
+  // ---- Share card (client-side canvas, no backend) ----
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var canvas = document.getElementById('shareCanvas');
+    var ctx = canvas.getContext('2d');
+    var w = canvas.width, h = canvas.height;
+
+    ctx.fillStyle = '#0B0B0C';
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.fillStyle = '#E82127';
+    ctx.font = 'bold 15px -apple-system, sans-serif';
+    ctx.fillText('TESLA 交車配件清單', 32, 50);
+
+    var modelLabel = document.getElementById('modelSelect').value === 'model3' ? 'Model 3 煥新版' : 'Model Y 煥新版';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 30px -apple-system, sans-serif';
+    ctx.fillText(modelLabel, 32, 92);
+
+    var frontVLT = VLT_STEPS[Number(frontSlider.value)];
+    var sideVLT = VLT_STEPS[Number(sideSlider.value)];
+    ctx.fillStyle = '#8E8E93';
+    ctx.font = '14px -apple-system, sans-serif';
+    ctx.fillText('隔熱紙：前擋 ' + frontVLT + '%　側窗 ' + sideVLT + '%', 32, 124);
+
+    var checkedItems = ACCESSORIES.filter(function (item) { return checked[item.id]; });
+    var pct = Math.round((checkedItems.length / ACCESSORIES.length) * 100);
+    var total = checkedItems.reduce(function (sum, item) { return sum + item.price; }, 0);
+
+    ctx.fillStyle = '#17181B';
+    ctx.fillRect(32, 150, w - 64, 90);
+    ctx.fillStyle = '#00E676';
+    ctx.font = 'bold 34px -apple-system, sans-serif';
+    ctx.fillText(pct + '%', 52, 205);
+    ctx.fillStyle = '#8E8E93';
+    ctx.font = '13px -apple-system, sans-serif';
+    ctx.fillText('交車備戰完成度・已選 ' + checkedItems.length + ' / ' + ACCESSORIES.length + ' 件', 52, 228);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 18px -apple-system, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('NT$ ' + total.toLocaleString(), w - 52, 205);
+    ctx.textAlign = 'left';
+
+    var y = 275;
+    ctx.fillStyle = '#8E8E93';
+    ctx.font = 'bold 11px -apple-system, sans-serif';
+    ctx.fillText('已勾選配件', 32, y);
+    y += 26;
+    ctx.font = '14px -apple-system, sans-serif';
+    checkedItems.slice(0, 14).forEach(function (item) {
+      ctx.fillStyle = '#00E676';
+      ctx.fillText('✓', 32, y);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(item.name, 54, y);
+      ctx.fillStyle = '#8E8E93';
+      ctx.textAlign = 'right';
+      ctx.fillText('NT$' + item.price.toLocaleString(), w - 32, y);
+      ctx.textAlign = 'left';
+      y += 26;
+    });
+    if (checkedItems.length > 14) {
+      ctx.fillStyle = '#8E8E93';
+      ctx.fillText('...還有 ' + (checkedItems.length - 14) + ' 項', 32, y);
+      y += 26;
+    }
+
+    ctx.fillStyle = '#2A2C30';
+    ctx.fillRect(32, h - 60, w - 64, 1);
+    ctx.fillStyle = '#8E8E93';
+    ctx.font = '11px -apple-system, sans-serif';
+    ctx.fillText('Tesla 配件指南｜台灣車主真實評價整理', 32, h - 36);
+
+    document.getElementById('downloadLink').href = canvas.toDataURL('image/png');
+    document.getElementById('shareModal').classList.add('open');
+  });
+
+  document.getElementById('closeModal').addEventListener('click', function () {
+    document.getElementById('shareModal').classList.remove('open');
+  });
+})();
+</script>
+
+</body>
+</html>
