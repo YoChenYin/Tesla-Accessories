@@ -1,4 +1,5 @@
 FROM nginx:alpine
 COPY index.html /usr/share/nginx/html/index.html
 COPY encyclopedia.html /usr/share/nginx/html/encyclopedia.html
-EXPOSE 80
+COPY nginx-default.conf /etc/nginx/conf.d/default.conf
+EXPOSE 8080
