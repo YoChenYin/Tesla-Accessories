@@ -134,6 +134,8 @@
 
   footer { border-top: 1px solid var(--border); padding: 30px 0 50px; }
   footer p { font-size: 11.5px; color: var(--text-secondary); max-width: 70ch; }
+  .view-count { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); margin-top: 14px; }
+  .view-count svg { width: 14px; height: 14px; flex: none; }
 
   #shareModal {
     position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px;
@@ -233,6 +235,7 @@
 
   <footer>
     <p>價格為本站配件指南研究區間之中位數估算，非即時報價；防踩雷標籤與必買/可選/防雷分類，整理自主頁面 18 類配件的深度車主評價研究，非憑空評分。詳細品牌比較請見 <a href="index.html" style="color:var(--accent)">配件指南主頁</a>。</p>
+    <p class="view-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>這個頁面已被瀏覽 <b id="viewCount" style="color:var(--text)">–</b> 次</p>
   </footer>
 </div>
 
@@ -518,6 +521,31 @@
   document.getElementById('closeModal').addEventListener('click', function () {
     document.getElementById('shareModal').classList.remove('open');
   });
+})();
+
+(function () {
+  var SUPABASE_URL = 'https://eczeawvbrntkyphxyqqp.supabase.co';
+  var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjemVhd3Zicm50a3lwaHh5cXFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ2MzU5OTEsImV4cCI6MjEwMDIxMTk5MX0.raB8HwbNv_dcvQCHS7V-2jWIn-cKXefFb3_gGw2RM0E';
+  var PAGE_ID = 'simulator';
+  var SESSION_KEY = 'tesla-pv-' + PAGE_ID;
+
+  if (!sessionStorage.getItem(SESSION_KEY)) {
+    sessionStorage.setItem(SESSION_KEY, '1');
+    fetch(SUPABASE_URL + '/rest/v1/pageviews', {
+      method: 'POST',
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ page: PAGE_ID })
+    }).catch(function () {});
+  }
+
+  fetch(SUPABASE_URL + '/rest/v1/pageviews?select=id&page=eq.' + PAGE_ID, {
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY, Prefer: 'count=exact' }
+  }).then(function (r) {
+    var range = r.headers.get('content-range');
+    var total = range ? range.split('/')[1] : null;
+    var el = document.getElementById('viewCount');
+    if (el && total && total !== '*') { el.textContent = Number(total).toLocaleString(); }
+  }).catch(function () {});
 })();
 </script>
 

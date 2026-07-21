@@ -79,6 +79,8 @@
 
   footer { border-top: 1px solid var(--border); padding: 36px 0 60px; }
   footer p { font-size: 12.5px; color: var(--text-secondary); max-width: 70ch; }
+  .view-count { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); margin-top: 14px; }
+  .view-count svg { width: 14px; height: 14px; flex: none; }
 
   .inline-icon { width: 14px; height: 14px; vertical-align: -2px; display: inline-block; flex: none; }
 </style>
@@ -363,6 +365,7 @@
 
   <footer>
     <p>本頁彙整自各配件經銷商官網選購說明、專業包膜/隔熱紙店家的知識文章與電動車充電媒體報導，聚焦通用選購原則，非特定品牌代言。品牌與價格比較請見配件指南主頁。</p>
+    <p class="view-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>這個頁面已被瀏覽 <b id="viewCount" style="color:var(--text)">–</b> 次</p>
   </footer>
 </main>
 
@@ -382,6 +385,31 @@
       try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
       applyIcon();
     });
+  })();
+
+  (function () {
+    var SUPABASE_URL = 'https://eczeawvbrntkyphxyqqp.supabase.co';
+    var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjemVhd3Zicm50a3lwaHh5cXFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ2MzU5OTEsImV4cCI6MjEwMDIxMTk5MX0.raB8HwbNv_dcvQCHS7V-2jWIn-cKXefFb3_gGw2RM0E';
+    var PAGE_ID = 'encyclopedia';
+    var SESSION_KEY = 'tesla-pv-' + PAGE_ID;
+
+    if (!sessionStorage.getItem(SESSION_KEY)) {
+      sessionStorage.setItem(SESSION_KEY, '1');
+      fetch(SUPABASE_URL + '/rest/v1/pageviews', {
+        method: 'POST',
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ page: PAGE_ID })
+      }).catch(function () {});
+    }
+
+    fetch(SUPABASE_URL + '/rest/v1/pageviews?select=id&page=eq.' + PAGE_ID, {
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY, Prefer: 'count=exact' }
+    }).then(function (r) {
+      var range = r.headers.get('content-range');
+      var total = range ? range.split('/')[1] : null;
+      var el = document.getElementById('viewCount');
+      if (el && total && total !== '*') { el.textContent = Number(total).toLocaleString(); }
+    }).catch(function () {});
   })();
 </script>
 
