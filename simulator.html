@@ -120,6 +120,13 @@
   .item-price { text-align: right; flex: none; }
   .item-price .amount { font-family: var(--font-mono); font-weight: 700; font-size: 14px; }
   .item-price .label { font-size: 10px; color: var(--text-secondary); margin-top: 2px; }
+  .item-card { flex-wrap: wrap; }
+  .brand-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .brand-pill { font-size: 10.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-secondary); }
+  .brand-pill.pick { color: var(--accent); border-color: var(--accent); font-weight: 700; }
+  .item-links { display: flex; gap: 14px; margin-top: 10px; }
+  .item-link { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); text-decoration: none; }
+  .item-link:hover { color: var(--accent); }
 
   footer { border-top: 1px solid var(--border); padding: 30px 0 50px; }
   footer p { font-size: 11.5px; color: var(--text-secondary); max-width: 70ch; }
@@ -230,25 +237,46 @@
   var VLT_STEPS = [5, 20, 35, 45, 70];
 
   var ACCESSORIES = [
-    { id: 'tint', name: '隔熱紙', price: 25900, badge: 'buy', tag: '深色系需留意內反光', cat: 'essential' },
-    { id: 'mats', name: '腳踏墊（TPE全罩式）', price: 5150, badge: 'buy', tag: '務必核對年式/驅動版本', cat: 'essential' },
-    { id: 'home-charger', name: '家用充電座安裝', price: 75000, badge: 'buy', tag: '報價依配線距離差異大', cat: 'essential' },
-    { id: 'sentry', name: '行車紀錄/哨兵隨身碟', price: 5250, badge: 'buy', tag: '認明TBW耐寫規格', cat: 'essential' },
-    { id: 'phone-mount', name: '車用手機架', price: 1400, badge: 'buy', tag: '磁吸優於出風口夾式', cat: 'essential' },
-    { id: 'screen', name: '螢幕保護貼', price: 1100, badge: 'optional', tag: 'Model Y煥新版需16吋專屬版', cat: 'essential' },
-    { id: 'sunshade', name: '遮陽簾', price: 2000, badge: 'buy', tag: '硬式卡榫需留意安全氣囊', cat: 'comfort' },
-    { id: 'wireless-charge', name: '無線充電板', price: 2000, badge: 'optional', tag: '雜牌板容易發燙', cat: 'comfort' },
-    { id: 'cupholder', name: '飲料杯套', price: 750, badge: 'optional', tag: '部分跨境款不適用煥新版', cat: 'comfort' },
-    { id: 'ac-cover', name: '冷氣濾網/保護罩', price: 750, badge: 'optional', tag: '多數資訊其實是保養非配件', cat: 'comfort' },
-    { id: 'storage', name: '中控台收納盒', price: 1500, badge: 'buy', tag: '踩雷率最高，務必核年式', cat: 'storage' },
-    { id: 'trunk-organizer', name: '後行李廂收納盒', price: 3900, badge: 'optional', tag: 'Model 3/Y版型不共用', cat: 'storage' },
-    { id: 'ppf', name: '包膜／PPF（犀牛皮）', price: 50000, badge: 'optional', tag: '報價落差大，選店比選牌重要', cat: 'protection' },
-    { id: 'wheels', name: '輪圈蓋', price: 3250, badge: 'optional', tag: '副廠蓋易鬆脫掉落', cat: 'protection' },
-    { id: 'mudflaps', name: '擋泥板', price: 1650, badge: 'buy', tag: '年式不合是常見雷', cat: 'protection' },
-    { id: 'bugnet', name: '防蟲網', price: 1000, badge: 'optional', tag: '依用車環境決定是否需要', cat: 'protection' },
-    { id: 'side-step', name: '腳踏板（迎賓踏板）', price: 1900, badge: 'optional', tag: '純外觀升級', cat: 'protection' },
-    { id: 'badges', name: '車標／卡鉗蓋', price: 1150, badge: 'optional', tag: '純外觀，無實際功能', cat: 'protection' }
+    { id: 'tint', name: '隔熱紙', price: 25900, badge: 'buy', tag: '深色系需留意內反光', cat: 'essential',
+      brands: [ { name: '舒熱佳 SolarGard', pick: true }, { name: 'Tesla 原廠 3M 專案' }, { name: 'V-Kool 維固' }, { name: 'XPEL' } ] },
+    { id: 'mats', name: '腳踏墊（TPE全罩式）', price: 5150, badge: 'buy', tag: '務必核對年式/驅動版本', cat: 'essential',
+      brands: [ { name: '3D 卡固', pick: true }, { name: 'TPARTS／黑洛 HALOBLK' }, { name: 'KC 精選' }, { name: '淘寶 3W（集運）' } ] },
+    { id: 'home-charger', name: '家用充電座安裝', price: 75000, badge: 'buy', tag: '報價依配線距離差異大', cat: 'essential',
+      brands: [ { name: 'Tesla 認證安裝商', pick: true } ] },
+    { id: 'sentry', name: '行車紀錄/哨兵隨身碟', price: 5250, badge: 'buy', tag: '認明TBW耐寫規格', cat: 'essential',
+      brands: [ { name: 'Samsung BAR Plus', pick: true }, { name: '創見 JetFlash 920' }, { name: 'WD Purple/Red SSD' } ] },
+    { id: 'phone-mount', name: '車用手機架', price: 1400, badge: 'buy', tag: '磁吸優於出風口夾式', cat: 'essential',
+      brands: [ { name: 'JOWUA 隱藏支臂', pick: true }, { name: '淘寶 绿聯 UGREEN' }, { name: '出風口夾式' } ] },
+    { id: 'screen', name: '螢幕保護貼', price: 1100, badge: 'optional', tag: 'Model Y煥新版需16吋專屬版', cat: 'essential',
+      brands: [ { name: 'Spigen GlasTR EZ FIT', pick: true }, { name: 'JOWUA' } ] },
+    { id: 'sunshade', name: '遮陽簾', price: 2000, badge: 'buy', tag: '硬式卡榫需留意安全氣囊', cat: 'comfort',
+      brands: [ { name: 'JOWUA 記憶金屬伸縮式', pick: true }, { name: 'Levoltup 電動遮陽簾' }, { name: '磁吸式側窗' } ] },
+    { id: 'wireless-charge', name: '無線充電板', price: 2000, badge: 'optional', tag: '雜牌板容易發燙', cat: 'comfort',
+      brands: [ { name: 'JOWUA 六維隱藏車架', pick: true }, { name: '淘寶 绿聯 UGREEN' }, { name: 'Tesery／TWRAPS／Aporia' } ] },
+    { id: 'cupholder', name: '飲料杯套', price: 750, badge: 'optional', tag: '部分跨境款不適用煥新版', cat: 'comfort',
+      brands: [ { name: 'Jowua 杯架組', pick: true }, { name: '淘寶／蝦皮矽膠杯套' }, { name: '跨境熊貓造型款' } ] },
+    { id: 'ac-cover', name: '冷氣濾網/保護罩', price: 750, badge: 'optional', tag: '多數資訊其實是保養非配件', cat: 'comfort',
+      brands: [ { name: 'Tesla 原廠冷氣濾網', pick: true }, { name: '全車系冷氣保養方案' } ] },
+    { id: 'storage', name: '中控台收納盒', price: 1500, badge: 'buy', tag: '踩雷率最高，務必核年式', cat: 'storage',
+      brands: [ { name: 'JOWUA', pick: true }, { name: 'Tesla 原廠中控台托盤' }, { name: '蝦皮雜牌' } ] },
+    { id: 'trunk-organizer', name: '後行李廂收納盒', price: 3900, badge: 'optional', tag: 'Model 3/Y版型不共用', cat: 'storage',
+      brands: [ { name: 'JOWUA 行李廂全套組合', pick: true }, { name: 'Tesla 原廠儲物盒' }, { name: '玉米爸／EVWave' } ] },
+    { id: 'ppf', name: '包膜／PPF（犀牛皮）', price: 50000, badge: 'optional', tag: '報價落差大，選店比選牌重要', cat: 'protection',
+      brands: [ { name: 'STEK', pick: true }, { name: 'XPEL' }, { name: 'SunTek' }, { name: '3M' } ] },
+    { id: 'wheels', name: '輪圈蓋', price: 3250, badge: 'optional', tag: '副廠蓋易鬆脫掉落', cat: 'protection',
+      brands: [ { name: '原廠 Aero蓋／Photon', pick: true }, { name: '副廠 ABS 輪圈蓋' }, { name: '直上運動化鍛造輪圈' } ] },
+    { id: 'mudflaps', name: '擋泥板', price: 1650, badge: 'buy', tag: '年式不合是常見雷', cat: 'protection',
+      brands: [ { name: 'Tesla 原廠擋泥板', pick: true }, { name: '3W 免打孔（淘寶/EVWave）' }, { name: '蝦皮／BigGo 副廠款' } ] },
+    { id: 'bugnet', name: '防蟲網', price: 1000, badge: 'optional', tag: '依用車環境決定是否需要', cat: 'protection',
+      brands: [ { name: '粗網（單層鋁網）', pick: true }, { name: 'EVWave 可拆卸式' }, { name: '細網（雙層防蟲紗）' } ] },
+    { id: 'side-step', name: '腳踏板（迎賓踏板）', price: 1900, badge: 'optional', tag: '純外觀升級', cat: 'protection',
+      brands: [ { name: 'Tesla 原廠迎賓踏板', pick: true }, { name: '副廠不鏽鋼／碳纖紋' }, { name: '淘寶迎賓踏板' } ] },
+    { id: 'badges', name: '車標／卡鉗蓋', price: 1150, badge: 'optional', tag: '純外觀，無實際功能', cat: 'protection',
+      brands: [ { name: '副廠卡鉗蓋／車標貼', pick: true } ] }
   ];
+
+  var GUIDE_URL = 'index.html';
+  var ENCYCLOPEDIA_URL = 'encyclopedia.html';
 
   var STORAGE_KEY = 'tesla-simulator-checked';
   var checked = {};
@@ -339,6 +367,9 @@
       card.className = 'item-card' + (isChecked ? ' checked' : '');
       var badgeLabel = item.badge === 'buy' ? '必買' : '可選';
       var badgeClass = item.badge === 'buy' ? 'badge-buy' : 'badge-optional';
+      var brandPills = (item.brands || []).map(function (b) {
+        return '<span class="brand-pill' + (b.pick ? ' pick' : '') + '">' + (b.pick ? '★ ' : '') + b.name + '</span>';
+      }).join('');
       card.innerHTML =
         '<input type="checkbox" ' + (isChecked ? 'checked' : '') + ' data-id="' + item.id + '">' +
         '<div class="item-main">' +
@@ -347,9 +378,15 @@
             '<span class="tag ' + badgeClass + '">' + badgeLabel + '</span>' +
             '<span class="tag">' + item.tag + '</span>' +
           '</div>' +
+          '<div class="brand-pills">' + brandPills + '</div>' +
+          '<div class="item-links">' +
+            '<a class="item-link" href="' + GUIDE_URL + '#' + item.id + '" target="_blank" rel="noopener">🔍 品牌比較</a>' +
+            '<a class="item-link" href="' + ENCYCLOPEDIA_URL + '#' + item.id + '" target="_blank" rel="noopener">📖 選配指南</a>' +
+          '</div>' +
         '</div>' +
         '<div class="item-price"><div class="amount">NT$' + item.price.toLocaleString() + '</div><div class="label">估算中位數</div></div>';
       card.addEventListener('click', function (e) {
+        if (e.target.closest('a')) { return; }
         if (e.target.tagName !== 'INPUT') {
           var cb = card.querySelector('input');
           cb.checked = !cb.checked;
